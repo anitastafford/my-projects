@@ -8,20 +8,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&amp;family=Gaegu:wght@400;700&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F5F1E8}
+body{margin:0;background:#F7F8FA}
 a{color:#3F3E3A}a:hover{color:#1F1E1B}
-.paper{background-color:#F5F1E8;background-image:radial-gradient(rgba(90,80,60,.07) 1px,transparent 1.3px),radial-gradient(rgba(90,80,60,.05) 1px,transparent 1.3px);background-size:7px 7px,13px 13px;background-position:0 0,3px 5px}
+.paper{background-color:#F7F8FA;background-image:radial-gradient(rgba(55,65,85,.07) 1px,transparent 1.3px),radial-gradient(rgba(55,65,85,.05) 1px,transparent 1.3px);background-size:7px 7px,13px 13px;background-position:0 0,3px 5px}
 .scribble path{fill:none;stroke:#B83227;stroke-width:2.4;stroke-linecap:round}
 .uline path{fill:none;stroke:#55534D;stroke-width:1.6;stroke-linecap:round}
 .cell{z-index:0;transition:z-index 0s .35s}
 .cell:hover,.cell:focus-visible{z-index:2;transition:z-index 0s}
 .flip{transition:transform .6s cubic-bezier(.45,0,.25,1)}
 .flip>.face{transition:box-shadow .45s ease}
-.can-flip .cell:hover .flip,.can-flip .cell:focus-visible .flip{transform:rotateY(180deg) scale(1.07)}
-.can-flip .cell:hover .flip>.face,.can-flip .cell:focus-visible .flip>.face{box-shadow:0 14px 26px -10px rgba(60,30,15,.45)}
+.can-flip .cell:hover .flip,.can-flip .cell:focus-visible .flip{transform:rotateY(180deg)}
+.can-flip .cell:hover .flip>.face,.can-flip .cell:focus-visible .flip>.face{box-shadow:none}
 .show-backs .flip{transform:rotateY(180deg)}
 @media (prefers-reduced-motion:reduce){.flip{transition:none!important}}
-.who:hover img{transform:rotate(-4deg)}
+.who:hover .av{transform:rotate(-4deg)}
 .cell{cursor:default}.cell:focus{outline:none}
 .cell:focus-visible .flip>.face{outline:2px solid #B83227;outline-offset:2px}
 </style>
@@ -35,12 +35,12 @@ a{color:#3F3E3A}a:hover{color:#1F1E1B}
 
 
 
-<img src="images/drawing-1.png" alt="" style="position: absolute; left: 13px; top: 2289px; width: 106px; pointer-events: none; opacity: 0.6; height: 101px">
+<img src="images/drawing-1.png" alt="" style="position: absolute; left: 13px; top: 2479px; width: 106px; pointer-events: none; opacity: 0.6; height: 101px">
 
 
-<img src="images/drawing-2.png" alt="" style="position: absolute; left: 1126px; top: 389px; width: 120px; pointer-events: none; opacity: 0.6; height: 136px"><img src="images/drawing-3.png" alt="" style="position: absolute; left: 1171px; top: 2113px; width: 146px; height: 203px; pointer-events: none; opacity: 0.55"></div>
+<img src="images/drawing-2.png" alt="" style="position: absolute; left: 1126px; top: 389px; width: 120px; pointer-events: none; opacity: 0.6; height: 136px"><img src="images/drawing-3.png" alt="" style="position: absolute; left: 1171px; top: 2303px; width: 146px; height: 203px; pointer-events: none; opacity: 0.55"></div>
 
-<div style="position: relative; max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; width: 1128px; height: 2506px">
+<div style="position: relative; max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; width: 1128px; height: 2696px">
 <header style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; position: relative">
 <h1 style="margin: 0; font-family: 'Gaegu', 'Segoe Print', cursive; font-weight: 700; font-size: clamp(72px, 9.6vw, 124px); line-height: 1; color: #2B2A27">BINGO 2027</h1>
 <svg class="uline" viewBox="0 0 300 14" aria-hidden="true" style="width: 300px; height: 14px"><path d="M4 9 C60 3 140 12 200 6 C240 3 270 8 296 5"></path><path d="M30 12 C90 8 170 13 260 9"></path></svg>
@@ -51,8 +51,12 @@ a{color:#3F3E3A}a:hover{color:#1F1E1B}
 <p style="margin: 0; font-family: 'Homemade Apple', cursive; font-size: 18px; font-weight: 400; line-height: 2; color: #4A4843">tap your photo to see what you've done and what's left ↓</p>
 <div id="people" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 18px">
 </div>
-<img src="images/drawing-6.png" alt="" style="position: absolute; left: -139px; top: -41px; width: 200px; pointer-events: none; transform: rotate(-5deg); opacity: 0.7; height: 139px"></section><main class="can-flip" id="grid" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(4px, 0.8vw, 10px); width: 1160px; height: auto; padding-top: 0px; padding-right: 24px; padding-bottom: 24px; padding-left: 24px; align-self: center; flex-shrink: 0; position: relative">
-</main>
+<img src="images/drawing-6.png" alt="" style="position: absolute; left: -139px; top: -41px; width: 200px; pointer-events: none; transform: rotate(-5deg); opacity: 0.7; height: 139px"></section><main style="width: 1160px; align-self: center; flex-shrink: 0; position: relative; box-sizing: border-box; background: #2F3E5C; padding: 18px; border-radius: 16px; box-shadow: 0 18px 40px -18px rgba(60, 25, 15, 0.55); display: flex; flex-direction: column; gap: 12px">
+
+<div class="can-flip" id="grid" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; background: transparent; border: none; border-radius: 0">
+
+</div>
+<p style="margin: 0; display: flex; justify-content: space-between; gap: 12px; font-family: 'Homemade Apple', cursive; font-size: 13px; line-height: 1.8; color: #D3DAE6"><span>card № 2027 · 49 squares</span><span>shaded squares make the X</span></p>
 </main>
 
 
@@ -78,17 +82,17 @@ a{color:#3F3E3A}a:hover{color:#1F1E1B}
 </div>
 </section>
 
-<img src="images/drawing-7.png" alt="" style="position: absolute; top: 2452px; width: 137px; height: 101px; pointer-events: none; opacity: 0.8; transform: rotate(6deg); left: 466px"><a href="../" style="align-self: center; font-family: 'Homemade Apple', cursive; font-size: 15px; line-height: 2">← back to all projects</a></div>
+<img src="images/drawing-7.png" alt="" style="position: absolute; top: 2642px; width: 137px; height: 101px; pointer-events: none; opacity: 0.8; transform: rotate(6deg); left: 466px"><a href="../" style="align-self: center; font-family: 'Homemade Apple', cursive; font-size: 15px; line-height: 2">← back to all projects</a></div>
 </div>
 
 <script>
 var PEOPLE = [
-  { id: 'maya', name: 'Maya', src: 'images/avatar-maya.png' },
-  { id: 'anita', name: 'Anita', src: 'images/avatar-anita.png' },
-  { id: 'shawn', name: 'Shawn', src: 'images/avatar-shawn.png' },
-  { id: 'marie', name: 'Marie', src: 'images/avatar-marie.png' },
-  { id: 'max', name: 'Max', src: 'images/avatar-max.png' },
-  { id: 'mila', name: 'Mila', src: 'images/avatar-mila.png' }
+  { id: 'maya', name: 'Maya', ring: '#B8318D', src: 'images/avatar-maya.png' },
+  { id: 'anita', name: 'Anita', ring: '#5B44D4', src: 'images/avatar-anita.png' },
+  { id: 'shawn', name: 'Shawn', ring: '#2D72DE', src: 'images/avatar-shawn.png' },
+  { id: 'marie', name: 'Marie', ring: '#0E979D', src: 'images/avatar-marie.png' },
+  { id: 'max', name: 'Max', ring: '#5E9A1C', src: 'images/avatar-max.png' },
+  { id: 'mila', name: 'Mila', ring: '#E0457B', src: 'images/avatar-mila.png' }
 ];
 var SQUARES = ['Space','Twins','Upcycle or build something','Add 3 songs to the Bingo playlist','Consume purple','Share a great foreign word','Organize it!','Try a new culture-specific food','Draw or paint something','Experience neon','Savour a sunset or sunrise','Eco warrior','Eat a ghost','Seed to blossom','Surprise someone with a gift','Travel somewhere new','Water activity','Learn a new skill','Try a new beverage','Celebrate Turkish culture','Watch 3 Bingo library movies','Lekker','Awe-inspiring view from above','Boat, bike or bus','Handcraft something','Send a postcard','Sport','Take a hike somewhere new','Support a new  small business','Celebrate a national food day','Visit a museum or gallery','Winter wonder-selfie','Pyjama day','Celebrate St. Paddy’s Day','That’s a big bird','Share a joke','Fix a broken thing','Go on a roadtrip','Selfie with a flag','Robot encounter','Prepare a celebratory food','Eat a lot of pudding','Send a Christmas card','Re-watch a TV show','Celebrate bubbles','Today I learned','Read 3 Bingo library books','Nature’s spectacular palette','Take a selfie with a dinosaur'];
 var WOBBLES = ['255px 15px 225px 15px / 15px 225px 15px 255px', '15px 255px 15px 225px / 225px 15px 255px 15px', '225px 15px 255px 15px / 15px 255px 15px 225px', '15px 225px 15px 255px / 255px 15px 225px 15px'];
@@ -151,6 +155,9 @@ var PHOTOS = {
 
     var DAUBER_ORDER = ['maya', 'anita', 'shawn', 'marie', 'max', 'mila'];
     var selected = null;
+    var PANEL = '#2F3E5C';
+    var DIAG_BG = 'color-mix(in srgb, ' + PANEL + ' 15%, #FFFFFF)';
+    var BACK_BGS = ['#5B44D4', '#0E979D', '#E0457B', '#2D72DE', '#B8318D', '#5E9A1C'];
 
     function isDiag(i) { var r = Math.floor(i / 7), c = i % 7; return r === c || r + c === 6; }
     function el(tag, attrs, kids) {
@@ -183,7 +190,9 @@ var PHOTOS = {
         var on = selected === p.id;
         var btn = el('button', { 'class': 'who', 'aria-pressed': on ? 'true' : 'false', title: on ? 'Show everyone' : 'Show ' + p.name + '’s board',
           style: 'position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 8px; border: none; background: transparent; cursor: pointer; font-family: inherit; color: #2B2A27' }, [
-          el('img', { src: p.src, alt: '', style: 'width: 76px; height: 76px; object-fit: contain; transition: transform .15s ease' }),
+          el('span', { 'class': 'av', style: 'display: block; width: 76px; height: 76px; box-sizing: border-box; border-radius: 50%; border: 5px solid ' + p.ring + '; overflow: hidden; transition: transform .15s ease' }, [
+            el('img', { src: p.src, alt: '', style: 'display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.18)' })
+          ]),
           el('span', { text: p.name, style: "font-family: 'Homemade Apple', cursive; font-weight: 400; font-size: 18px; line-height: 1.9" }),
           el('span', { text: n + ' / 49', style: 'font-size: 16px; color: #5A5852' }),
           on ? svgScribble('position: absolute; inset: -6px -10px; width: calc(100% + 20px); height: calc(100% + 12px)', 'M22 10 C55 2 92 12 94 48 C96 84 55 98 24 90 C4 84 2 40 14 22 C22 12 40 8 58 9') : null
@@ -201,7 +210,7 @@ var PHOTOS = {
         var done = !!selected && ids.indexOf(selected) !== -1;
         var shown = selected ? ids.filter(function (x) { return x === selected; }) : ids;
         var ph = PHOTOS[i];
-        var wobble = WOBBLES[(i * 3 + Math.floor(i / 7)) % 4];
+        var radius = '8px';
         var tilt = (((i * 3 + Math.floor(i / 7)) % 2) ? 1 : -1) * 1.2;
         var size = 16;
         var pos = ph ? ph.x + '% ' + ph.y + '%' : '50% 50%';
@@ -210,26 +219,28 @@ var PHOTOS = {
         DAUBER_ORDER.forEach(function (id, k) {
           if (shown.indexOf(id) === -1) return;
           var p = personById(id);
-          badges.appendChild(el('img', { src: p.src, alt: p.name, title: p.name,
-            style: 'grid-column: ' + ((k % 3) + 1) + '; grid-row: ' + (Math.floor(k / 3) + 1) + '; width: 30cqw; height: 30cqw; object-fit: contain; justify-self: center; align-self: center; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.3))' }));
+          badges.appendChild(el('span', { title: p.name,
+            style: 'grid-column: ' + ((k % 3) + 1) + '; grid-row: ' + (Math.floor(k / 3) + 1) + '; width: 30cqw; height: 30cqw; box-sizing: border-box; border-radius: 50%; border: 2cqw solid ' + p.ring + '; overflow: hidden; justify-self: center; align-self: center; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3)' }, [
+            el('img', { src: p.src, alt: p.name, style: 'display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.18)' })
+          ]));
         });
 
-        var photoBox = el('span', { style: 'position: relative; flex: 1 1 auto; min-height: 0; border-radius: ' + wobble + '; overflow: hidden; border: ' + (ph ? 'none' : '1.2px dashed #B3AEA3') + '; container-type: inline-size' }, [
+        var photoBox = el('span', { style: 'position: relative; flex: 1 1 auto; min-height: 0; border-radius: 3px; overflow: hidden; border: ' + (ph ? 'none' : '1.2px dashed #B3AEA3') + '; container-type: inline-size' }, [
           ph ? el('img', { src: ph.src, alt: '', style: 'position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: ' + pos + '; transform: scale(' + (ph.zoom || 1) + '); transform-origin: ' + pos }) : null,
           el('span', { text: String(i + 1), style: "position: absolute; top: 4px; left: 4px; padding: 0 5px; border-radius: 8px; background: rgba(252, 252, 248, 0.9); font-family: 'Homemade Apple', cursive; font-weight: 400; font-size: clamp(9px, 0.9vw, 13px); line-height: 1.6; color: #6A6862" }),
           badges
         ]);
 
-        var front = el('span', { 'class': 'face', style: 'position: absolute; inset: 0; display: flex; flex-direction: column; gap: 5px; padding: clamp(4px, 0.5vw, 7px); border: 1.5px solid #4B4A45; border-radius: ' + wobble + '; background: ' + (isDiag(i) ? '#ECD6C4' : 'rgba(252, 252, 248, 0.8)') + '; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden' }, [
+        var front = el('span', { 'class': 'face', style: 'position: absolute; inset: 0; display: flex; flex-direction: column; gap: 5px; padding: clamp(4px, 0.5vw, 7px); border: none; border-radius: ' + radius + '; background: ' + (isDiag(i) ? DIAG_BG : '#FCFBF7') + '; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden' }, [
           photoBox,
           el('span', { text: t, style: 'flex: none; min-height: 2.4em; display: flex; align-items: center; justify-content: center; font-size: ' + size + 'px; line-height: 1.2; text-wrap: balance; white-space: pre-line; opacity: ' + (done ? '0.5' : '1') + '; height: 48px; transform: rotate(' + tilt + 'deg)' }),
           done ? svgScribble('position: absolute; inset: 8%; width: 84%; height: 84%', 'M30 12 C62 4 94 18 92 50 C90 84 46 96 18 80 C0 66 4 28 26 16 C40 8 60 8 72 14') : null
         ]);
 
-        var back = el('span', { 'class': 'face back', style: 'position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: clamp(8px, 1vw, 14px); border: 1.5px solid #4B4A45; border-radius: ' + wobble + '; background: #8A4B30; color: #FBEFE6; overflow: hidden; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden' }, [
-          el('span', { text: String(i + 1), style: "position: absolute; top: 6px; left: 8px; font-family: 'Homemade Apple', cursive; font-size: clamp(9px, 0.9vw, 13px); line-height: 1.6; color: #E8C2A8" }),
+        var back = el('span', { 'class': 'face back', style: 'position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: clamp(8px, 1vw, 14px); border: none; border-radius: ' + radius + '; background: ' + BACK_BGS[i % 6] + '; color: #FFFFFF; overflow: hidden; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden' }, [
+          el('span', { text: String(i + 1), style: "position: absolute; top: 6px; left: 8px; font-family: 'Homemade Apple', cursive; font-size: clamp(9px, 0.9vw, 13px); line-height: 1.6; color: rgba(255, 255, 255, 0.7)" }),
           el('span', { text: t, style: "font-family: 'Homemade Apple', cursive; font-size: clamp(10px, 1.05vw, 14px); line-height: 1.7; text-wrap: balance; white-space: pre-line; transform: rotate(" + tilt + 'deg)' }),
-          el('span', { text: BACKS[i] || '', style: 'font-size: clamp(10px, 0.95vw, 13px); line-height: 1.4; color: #F1D3BF; text-wrap: pretty; white-space: pre-line' })
+          el('span', { text: BACKS[i] || '', style: 'font-size: clamp(10px, 0.95vw, 13px); line-height: 1.4; color: rgba(255, 255, 255, 0.9); text-wrap: pretty; white-space: pre-line' })
         ]);
 
         grid.appendChild(el('button', { 'class': 'cell', 'aria-label': (i + 1) + '. ' + t + '. ' + (BACKS[i] || ''),
