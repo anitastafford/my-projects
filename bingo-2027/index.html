@@ -144,7 +144,6 @@ var PHOTOS = {
   34: { src: 'images/bigbird.jpg', key: 'bigbird', x: 50, y: 0, zoom: 1 },
   40: { src: 'images/cake.jpg', key: 'cake', x: 50, y: 57, zoom: 1 }
 };
-var BIG_TITLES = [6, 9, 11, 12, 16, 18, 32, 35, 41, 44, 45];
 
     // Board state: square index (0-48) -> ids of everyone who has daubed it.
     // Anita updates this as squares are completed.
@@ -204,7 +203,7 @@ var BIG_TITLES = [6, 9, 11, 12, 16, 18, 32, 35, 41, 44, 45];
         var ph = PHOTOS[i];
         var wobble = WOBBLES[(i * 3 + Math.floor(i / 7)) % 4];
         var tilt = (((i * 3 + Math.floor(i / 7)) % 2) ? 1 : -1) * 1.2;
-        var size = (t.trim().indexOf(' ') === -1 || BIG_TITLES.indexOf(i) !== -1) ? 20 : 16;
+        var size = 16;
         var pos = ph ? ph.x + '% ' + ph.y + '%' : '50% 50%';
 
         var badges = el('span', { style: 'position: absolute; top: 8px; right: 4cqw; bottom: 8px; left: 4cqw; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; align-content: space-between; pointer-events: none' });
