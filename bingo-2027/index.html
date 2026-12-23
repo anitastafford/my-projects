@@ -4,9 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=1200">
   <title>Bingo 2027</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&amp;family=Gaegu:wght@400;700&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <!-- Fonts are stored in fonts/ so the page never depends on Google Fonts. -->
+  <style>
+@font-face{font-family:'Gaegu';font-weight:400;font-display:swap;src:url('fonts/gaegu-400.woff2') format('woff2')}
+@font-face{font-family:'Gaegu';font-weight:700;font-display:swap;src:url('fonts/gaegu-700.woff2') format('woff2')}
+@font-face{font-family:'Homemade Apple';font-weight:400;font-display:swap;src:url('fonts/homemade-apple-400.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-weight:400 700;font-display:swap;src:url('fonts/nunito-400-700.woff2') format('woff2')}
+  </style>
 <style>
 body{margin:0;background:#F7F8FA}
 a{color:#3F3E3A}a:hover{color:#1F1E1B}
@@ -42,7 +46,7 @@ a{color:#3F3E3A}a:hover{color:#1F1E1B}
 
 <div style="position: relative; max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; width: 1128px; height: 2696px">
 <header style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; position: relative">
-<h1 style="margin: 0; font-family: 'Gaegu', 'Segoe Print', cursive; font-weight: 700; font-size: clamp(72px, 9.6vw, 124px); line-height: 1; color: #2B2A27">BINGO 2027</h1>
+<h1 style="margin: 0; font-family: 'Gaegu', 'Segoe Print', cursive; font-weight: 700; font-size: clamp(72px, 9.6vw, 124px); line-height: 1; letter-spacing: -0.06em; color: #2B2A27">BINGO 2027</h1>
 <svg class="uline" viewBox="0 0 300 14" aria-hidden="true" style="width: 300px; height: 14px"><path d="M4 9 C60 3 140 12 200 6 C240 3 270 8 296 5"></path><path d="M30 12 C90 8 170 13 260 9"></path></svg>
 <p style="margin: 10px 0 0; max-width: 100%; font-size: 18px; line-height: 1.55; text-wrap: pretty; width: 760px">The goal of 2027 Bingo is to encourage us to live more broadly and share the year's experiences. Some squares are very specific and others are intentionally vague to let people make them their own.</p>
 <img src="images/drawing-4.png" alt="" style="position: absolute; left: 0px; top: -26px; width: 154px; pointer-events: none; opacity: 0.7; height: 139px"><img src="images/drawing-5.png" alt="" style="position: absolute; left: 871px; top: 63px; width: 216px; pointer-events: none; opacity: 0.7; height: 146px"></header>
