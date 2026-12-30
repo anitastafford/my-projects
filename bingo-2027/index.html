@@ -7,7 +7,7 @@
 <link rel="icon" href="planet.png">
 <style>
 @font-face{font-family:'Gaegu';font-weight:700;font-display:swap;src:url('fonts/gaegu-700.woff2') format('woff2')}
-@font-face{font-family:'Homemade Apple';font-weight:400;font-display:swap;src:url('fonts/homemade-apple-400.woff2') format('woff2')}
+@font-face{font-family:'La Belle Aurore';font-weight:400;font-display:swap;src:url('fonts/la-belle-aurore-400.woff2') format('woff2')}
 @font-face{font-family:'Nunito';font-weight:400 700;font-display:swap;src:url('fonts/nunito-400-700.woff2') format('woff2')}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -23,11 +23,10 @@ h1{font-size:clamp(50px,6.4vw,70px);line-height:.95;letter-spacing:-.06em}
 .columns{display:flex;flex-wrap:wrap;gap:44px 40px}
 .letter{flex:999 1 540px;min-width:0;display:flex;flex-direction:column;gap:22px}
 .right{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:20px}
-.intro{margin-top:8px;font-size:17px;line-height:1.5}
-.dear{font-family:'Homemade Apple',cursive;font-size:clamp(16px,4.6vw,19px);line-height:1.7;margin-bottom:-16px}
+.dear{font-family:'La Belle Aurore',cursive;font-size:clamp(24px,6.6vw,28px);line-height:1.2;margin-bottom:-16px}
 .blank{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px}
-.ink{min-width:0;height:54px;margin-bottom:-8px;border:0;border-radius:0;background:repeating-linear-gradient(90deg,#6B7690 0 5px,transparent 5px 8px) 0 calc(100% - 8px)/100% 2px no-repeat;color:#24408E;padding:8px 4px 0 2px;text-indent:12px;font-family:'Homemade Apple',cursive;font-size:17px;line-height:46px}
-.blank .ink{flex:1 1 150px;font-size:21px}
+.ink{min-width:0;height:54px;margin-bottom:-8px;border:0;border-radius:0;background:repeating-linear-gradient(90deg,#6B7690 0 5px,transparent 5px 8px) 0 calc(100% - 8px)/100% 2px no-repeat;color:#24408E;padding:8px 4px 0 2px;text-indent:12px;font-family:'La Belle Aurore',cursive;font-size:25px;line-height:46px}
+.blank .ink{flex:1 1 150px;font-size:30px}
 .blank span{flex:1 0 100%;line-height:1.05}
 .ink::placeholder{color:#A3A7B3;opacity:1}
 fieldset{margin:0;padding:0;border:0;min-width:0;display:flex;flex-direction:column;gap:4px}
@@ -57,10 +56,10 @@ legend{padding:0;margin-bottom:4px}
 .end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px;padding-top:22px}
 .signoff{display:flex;flex-direction:column;gap:6px}
 .signoff .say{font-size:22px;text-wrap:balance}
-.yours{margin-top:14px;font-family:'Homemade Apple',cursive;font-size:20px;line-height:46px;overflow-wrap:anywhere}
+.yours{margin-top:14px;font-family:'La Belle Aurore',cursive;font-size:28px;line-height:46px;overflow-wrap:anywhere}
 #signed{display:inline-block;max-width:100%;margin-left:6px}
 #signed svg{margin-left:12px;vertical-align:-9px}
-#signature{color:#24408E;font-size:22px}
+#signature{color:#24408E;font-size:31px}
 .send{flex:1 1 320px;display:flex;flex-direction:column}
 .send .btn{min-height:60px;font-size:20px;font-weight:600}
 #message:not(:empty){margin-top:12px}
@@ -71,9 +70,32 @@ legend{padding:0;margin-bottom:4px}
 #done h2{outline:0;white-space:pre-line;font-size:clamp(40px,6vw,60px);line-height:1.05;overflow-wrap:anywhere}
 #done p{white-space:pre-line;max-width:540px;font-size:18px;line-height:1.55;text-wrap:pretty}
 #card{width:100%;max-width:560px;resize:vertical;border:1.5px solid #4B4A45;border-radius:8px;background:#F7F8FA;padding:20px;font:17px/1.55 'Nunito',system-ui,sans-serif;color:#2B2A27}
+.link{min-height:44px;padding:8px 12px;border:0;background:none;color:#2F3E5C;font:700 17px/1.3 'Nunito',system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.link.more{align-self:center;margin:-8px 0 -6px;color:#fff}
+.more:focus-visible{outline-color:#fff}
+#about{width:min(620px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:6px;background:#FCFCF8;color:#2B2A27;overflow:auto;overscroll-behavior:contain}
+#about::backdrop{background:rgba(24,32,50,.72)}
+.about{padding:clamp(22px,5vw,40px);display:flex;flex-direction:column;gap:20px;font-size:16px;line-height:1.55}
+.about h2,.about h3{margin:0;font-family:'Gaegu','Segoe Print',cursive;font-weight:700;letter-spacing:-.015em}
+.about h2{outline:0;font-size:clamp(34px,7vw,44px);line-height:1}
+.about h3{margin-bottom:4px;font-size:25px;line-height:1.25;color:#24408E}
+.about p,.about li{text-wrap:pretty}
+.about p+p{margin-top:10px}
+.about ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.x{position:sticky;top:10px;align-self:flex-end;flex:none;width:44px;height:44px;margin:-12px -12px -52px 0;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:#FCFCF8;color:#2F3E5C;cursor:pointer}
+.about h2{padding-right:40px}
+.about .btn{align-self:center}
+html:has(#about[open]){overflow:hidden}
+#next{display:flex;flex-direction:column;align-items:center;gap:14px}
+.shout{max-width:100%;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 20px;border:1.5px solid #4B4A45;border-radius:8px;background:#F7F8FA;font-size:18px;font-weight:700;line-height:1.35;text-align:left}
+#shoutcopy{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:#2F3E5C;cursor:pointer}
+#shoutcopy:hover{background:#DDE6F6}
+#shoutcopy .tick,#shoutcopy.copied .copyicon{display:none}
+#shoutcopy.copied .tick{display:block}
+#done #shoutnote{min-height:24px;margin:-8px 0 -4px;font-size:15px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 #note{min-height:28px}
-.back{align-self:center;padding:8px 12px;font-family:'Homemade Apple',cursive;font-size:16px;line-height:1.8;color:#fff}
+.back{align-self:center;padding:8px 12px;font-family:'La Belle Aurore',cursive;font-size:16px;line-height:1.8;color:#fff}
 :focus-visible{outline:3px solid #B83227;outline-offset:2px}
 .back:focus-visible{outline-color:#fff}
 @media (min-width:1000px){body{padding-bottom:36px}.wrap{zoom:var(--fit,.88)}.dear{margin-bottom:-20px}.say{font-size:24px}.letter{gap:25px}.letter fieldset{gap:4px}.ink{height:52px;padding-top:6px}.row .ink{height:46px;padding-top:0}.row label{line-height:32px}main{padding:38px 38px 42px 48px}#form{display:grid;grid-template-columns:minmax(0,1fr) 364px;grid-template-rows:auto 1fr auto;gap:22px 40px}.columns,.end{display:contents}.letter{grid-area:1/1/4/2;justify-content:space-between}.right{grid-area:1/2/3/3}.send{grid-area:3/2}.right{border-left:2px solid #D6D5CF;padding-left:36px}.send{padding-left:38px}#stampit{position:relative;top:-8px}}
@@ -82,6 +104,7 @@ legend{padding:0;margin-bottom:4px}
 </head>
 <body>
 <div class="wrap">
+<button class="link more" id="more" type="button" aria-haspopup="dialog">Tell me more about Bingo</button>
 <div class="postcard">
 <main id="postcard">
 <form id="form" novalidate>
@@ -89,7 +112,6 @@ legend{padding:0;margin-bottom:4px}
 <div class="letter">
 <header>
 <h1>BINGO 2027</h1>
-<p class="intro">Fill in the postcard to sign up. Neat handwriting is taken care of.</p>
 </header>
 <p class="dear">Dear Bingo Management,</p>
 <div class="blank"><label class="say" for="first">My first name is</label><input class="ink" id="first" name="first" type="text" autocomplete="given-name"><span class="say">and I hereby apply for one 2027 bingo card and a good excuse to share some good times.</span></div>
@@ -102,6 +124,11 @@ legend{padding:0;margin-bottom:4px}
 <div class="row"><label for="movie1" aria-label="Movie 1">1</label><input class="ink" id="movie1" name="movie1" type="text" autocomplete="off"></div>
 <div class="row"><label for="movie2" aria-label="Movie 2">2</label><input class="ink" id="movie2" name="movie2" type="text" autocomplete="off"></div>
 <div class="row"><label for="movie3" aria-label="Movie 3">3</label><input class="ink" id="movie3" name="movie3" type="text" autocomplete="off"></div>
+</fieldset>
+<fieldset><legend class="say">Here are 3 of my favourite songs from 2026:</legend>
+<div class="row"><label for="song1" aria-label="Song 1">1</label><input class="ink" id="song1" name="song1" type="text" autocomplete="off" placeholder="title and artist"></div>
+<div class="row"><label for="song2" aria-label="Song 2">2</label><input class="ink" id="song2" name="song2" type="text" autocomplete="off" placeholder="title and artist"></div>
+<div class="row"><label for="song3" aria-label="Song 3">3</label><input class="ink" id="song3" name="song3" type="text" autocomplete="off" placeholder="title and artist"></div>
 </fieldset>
 </div>
 <div class="right">
@@ -135,6 +162,11 @@ legend{padding:0;margin-bottom:4px}
 </div>
 <h2 tabindex="-1" id="donetitle"></h2>
 <p id="donetext"></p>
+<div id="next" hidden>
+<p><b>Next step:</b> Copy the following text and drop it in the Signal chat along with a photo of your beautiful face for your Bingo 2027 profile.</p>
+<div class="shout"><span id="shouttext">Guess who just signed up for Bingo 2027!?</span><button id="shoutcopy" type="button" aria-label="Copy this text" title="Copy"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="copyicon"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></g><path class="tick" d="M4.5 12.8 9.8 18 19.5 6.5"/></svg></button></div>
+<p id="shoutnote" role="status"></p>
+</div>
 <textarea id="card" readonly rows="16" aria-label="Your sign-up card"></textarea>
 <div class="actions"><button class="btn dark" id="retry" type="button" hidden>Try again</button><button class="btn dark" id="share" type="button" hidden>Send my card</button><button class="btn dark" id="copy" type="button">Copy my card</button><button class="btn" id="edit" type="button">Change my answers</button></div>
 <p id="note" role="status"></p>
@@ -142,6 +174,31 @@ legend{padding:0;margin-bottom:4px}
 </main>
 </div>
 </div>
+<dialog id="about" aria-labelledby="abouttitle">
+<div class="about">
+<button class="x" id="aboutx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5.4 19 18.8M18.8 5 5.2 19"/></svg></button>
+<h2 id="abouttitle" tabindex="-1" autofocus>What is Bingo 2027?</h2>
+<section><h3>The point</h3>
+<p>To encourage us to live more broadly and share the year’s experiences.</p>
+<p>You get a card with 49 squares, each one something to do in 2027. Some are very specific and others are intentionally vague to let people make them their own.</p></section>
+<section><h3>How to play</h3>
+<p>When you complete a square, share a photo or video related to it in the Signal group chat. Bingo Management (aka Anita) updates the bingo board to keep track of everyone’s progress.</p></section>
+<section><h3>Rules</h3>
+<ul>
+<li>One square per day.</li>
+<li>No double daubing: one experience completes one square.</li>
+<li>Be true to the intent of the square, and get creative with photos.</li>
+</ul></section>
+<section><h3>Achievements</h3>
+<ul>
+<li><b>One row:</b> kudos and awesomeness.</li>
+<li><b>Both diagonals:</b> you’re serious (there <em>may</em> be prizes).</li>
+<li><b>Blackout:</b> a prize and the title of Bingo 2027 champion for whoever finishes first.</li>
+</ul>
+<p style="margin-top:10px">You have to call it in the Signal channel with much fanfare!</p></section>
+<button class="btn dark" id="aboutclose" type="button">Back to my postcard</button>
+</div>
+</dialog>
 <script>
 // Finished postcards go to Anita's Google Sheet through the script in google-sheet-script.gs.
 // If that is not set up, or sending fails, the player gets a card to copy or share instead.
@@ -149,10 +206,12 @@ legend{padding:0;margin-bottom:4px}
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var SHEET_URL = 'https://script.google.com/macros/s/AKfycbwk514GocGkMSlAs6jTeS0P8RmR22WgHGkNGJlo_BdPz11MLVf97ahDQzBZfgye65biZQ/exec'; // the web app address from Google, ending in /exec
-  var KEY = 'bingo-2027-signup', cardId = '', posted = false;
+  var KEY = 'bingo-2027-signup', cardId = '';
+  var posted = false; // this postcard is already in the sheet
   var FIELDS = [['first', 'your first name'],
     ['book1', 'book 1'], ['book2', 'book 2'], ['book3', 'book 3'],
-    ['movie1', 'movie 1'], ['movie2', 'movie 2'], ['movie3', 'movie 3']];
+    ['movie1', 'movie 1'], ['movie2', 'movie 2'], ['movie3', 'movie 3'],
+    ['song1', 'song 1'], ['song2', 'song 2'], ['song3', 'song 3']];
   var val = function (id) { return $(id).value.trim(); };
 
   function missing() {
@@ -163,7 +222,7 @@ legend{padding:0;margin-bottom:4px}
   function summary() {
     var list = function (k) { return [1, 2, 3].map(function (i) { return i + '. ' + val(k + i); }).join('\n'); };
     return 'BINGO 2027 SIGN-UP\n\nFirst name: ' + val('first') +
-      '\n\nBooks\n' + list('book') + '\n\nMovies\n' + list('movie') + '\n\nI’m in, with enthusiasm.';
+      '\n\nBooks\n' + list('book') + '\n\nMovies\n' + list('movie') + '\n\nSongs\n' + list('song') + '\n\nI’m in, with enthusiasm.';
   }
   function refresh() {
     $('signature').textContent = val('first');
@@ -228,12 +287,13 @@ legend{padding:0;margin-bottom:4px}
     var name = val('first');
     if (sent) { posted = true; save(); } // a posted card is final, even after a reload
     $('donetitle').textContent = sent ? 'Posted!\nWelcome, ' + name : SHEET_URL ? 'Lost in the post, ' + name : 'Stamped! Now post it, ' + name;
-    $('donetext').textContent = sent ? 'Your postcard has been received by Bingo Management and we are delighted to share that you have been accepted to participate in Bingo 2027!\n\nSee you in Signal in January!'
+    $('donetext').textContent = sent ? 'Your postcard has been received by Bingo Management and we are delighted to share that you have been accepted to participate in Bingo 2027!'
       : (SHEET_URL ? 'Your postcard didn’t reach Anita. Try again, or send this card to Anita on Signal.'
         : 'Anita can’t see your postcard yet. Send it to Anita on Signal and you’re officially in.');
     $('card').value = summary();
     $('note').textContent = '';
-    $('card').hidden = $('copy').hidden = $('edit').hidden = sent;
+    $('card').hidden = $('copy').hidden = $('edit').hidden = $('note').hidden = $('copy').parentNode.hidden = sent;
+    $('next').hidden = !sent;
     $('share').hidden = sent || !navigator.share;
     $('retry').hidden = sent || !SHEET_URL;
     $('form').hidden = true;
@@ -249,6 +309,18 @@ legend{padding:0;margin-bottom:4px}
     scrollTo(0, 0);
     $('first').focus({ preventScroll: true });
   });
+  var shoutTimer;
+  $('shoutcopy').addEventListener('click', async function () {
+    var ok = false;
+    try { await navigator.clipboard.writeText($('shouttext').textContent); ok = true; } catch (e) {
+      getSelection().selectAllChildren($('shouttext'));
+      try { ok = document.execCommand('copy'); } catch (e2) {}
+    }
+    $('shoutcopy').classList.toggle('copied', ok);
+    $('shoutnote').textContent = ok ? 'Copied! Now paste it in the Signal chat.' : 'The text is selected. Copy it, then paste it in the Signal chat.';
+    clearTimeout(shoutTimer);
+    if (ok) shoutTimer = setTimeout(function () { $('shoutcopy').classList.remove('copied'); $('shoutnote').textContent = ''; }, 4000);
+  });
   $('copy').addEventListener('click', async function () {
     var ok = false;
     try { await navigator.clipboard.writeText(summary()); ok = true; } catch (e) {
@@ -262,6 +334,16 @@ legend{padding:0;margin-bottom:4px}
       if (e.name !== 'AbortError') $('note').textContent = 'Sharing didn’t open. Use Copy my card instead.';
     }
   });
+})();
+
+/* "Tell me more about Bingo": closes with the button, Esc, or a click outside it. */
+(function () {
+  var about = document.getElementById('about');
+  document.getElementById('more').addEventListener('click', function () { about.showModal(); about.scrollTop = 0; });
+  ['aboutclose', 'aboutx'].forEach(function (id) {
+    document.getElementById(id).addEventListener('click', function () { about.close(); });
+  });
+  about.addEventListener('click', function (e) { if (e.target === about) about.close(); });
 })();
 
 /* On computers, shrink the card just enough that it fits the window with blue below it. */
