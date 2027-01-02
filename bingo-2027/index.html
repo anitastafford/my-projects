@@ -24,7 +24,11 @@ a{color:#3F3E3A}a:hover{color:#1F1E1B}
 .can-flip .cell:hover .flip>.face,.can-flip .cell:focus-visible .flip>.face{box-shadow:none}
 .show-backs .flip{transform:rotateY(180deg)}
 @media (prefers-reduced-motion:reduce){.flip{transition:none!important}}
-.who:hover .av{transform:rotate(-4deg)}
+.av{transition:transform .45s cubic-bezier(.3,1.3,.5,1),box-shadow .45s ease;will-change:transform}
+.who[aria-pressed="true"] .av{transform:scale(1.14);box-shadow:0 4px 12px rgba(43,42,39,.28)}
+.who:hover .av,.who:focus-visible .av{transform:rotate(-8deg) scale(1.12);box-shadow:0 6px 14px rgba(43,42,39,.26)}
+.who[aria-pressed="true"]:hover .av{transform:rotate(-8deg) scale(1.14)}
+@media (prefers-reduced-motion:reduce){.av{transition:none}}
 .linkbtn{padding:0;border:0;background:none;color:#24408E;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 a.linkbtn:hover,.linkbtn:hover{color:#2B2A27}
 .lib{width:min(1000px,calc(100% - 48px));max-height:calc(100dvh - 48px);padding:0;border:0;border-radius:8px;color:#2B2A27;font-family:'Nunito',system-ui,sans-serif;overflow:auto;overscroll-behavior:contain}
@@ -47,7 +51,6 @@ html:has(.lib[open]){overflow:hidden}
 .libgrid a span{color:#5A5852;font-size:13px}
 .cardbtn{display:block;align-self:center;box-sizing:border-box;margin-top:4px;padding:6px 9px;border:0;border-radius:99px;background:#FCFBF7;color:#2B2A27;white-space:nowrap;font:700 12px/1.25 'Nunito',system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
 .cardbtn:hover{background:#fff;color:#2B2A27;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-.cardbtn.off,.cardbtn.off:hover{background:rgba(255,255,255,.22);color:#fff;box-shadow:none;cursor:default}
 .cardbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .soon{display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.3;color:#5A5852}
 .soon span{font-size:13px}
@@ -68,7 +71,7 @@ html:has(.lib[open]){overflow:hidden}
 
 
 
-<img src="images/drawing-1.png" alt="" style="position: absolute; left: calc(50% - 530px); top: 2370px; width: 106px; pointer-events: none; opacity: 0.6; height: 101px">
+<img src="images/drawing-1.png" alt="" style="position: absolute; left: calc(50% - 530px); top: 2396px; width: 106px; pointer-events: none; opacity: 0.6; height: 101px">
 
 
 <img src="images/drawing-2.png" alt="" style="position: absolute; left: calc(50% + 460px); top: 329px; width: 120px; pointer-events: none; opacity: 0.6; height: 136px"><img src="images/drawing-3.png" alt="" style="position: absolute; left: calc(50% + 475px); top: 2148px; width: 146px; height: 203px; pointer-events: none; opacity: 0.55"></div>
@@ -98,20 +101,24 @@ html:has(.lib[open]){overflow:hidden}
 <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 28px; padding: 28px clamp(20px, 4vw, 36px)">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <h2 style="margin: 0; font-family: 'La Belle Aurore', cursive; font-weight: 400; font-size: 32px; line-height: 1.2">How to play</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.55">When you complete a square, share a photo or video related to it in the Signal group chat. Bingo Management (aka Anita) updates this board to keep track of everyone's progress.</p>
-<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.55">See recommended <button class="linkbtn" type="button" data-lib="books" aria-haspopup="dialog">books</button> and <button class="linkbtn" type="button" data-lib="movies" aria-haspopup="dialog">movies</button>, and the Bingo 2027 Spotify playlist (coming soon).</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<h2 style="margin: 0; font-family: 'La Belle Aurore', cursive; font-weight: 400; font-size: 32px; line-height: 1.2">Achievements</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.55"><b>One row: </b>kudos and awesomeness. <br><b>Both diagonals: </b>you're serious (there <em>may</em> be prizes). <br><b>Blackout:</b> a prize and the title of Bingo 2027 champion for whoever finishes first.<br>You have to call it in the Signal channel with much fanfare!</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">When you complete a square, share a photo or video related to it in the group chat. Bingo Management (aka Anita) updates this board every couple of weeks to keep track of everyone's progress.</p>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.55">See recommended <button class="linkbtn" type="button" data-lib="books" aria-haspopup="dialog">books</button> and <button class="linkbtn" type="button" data-lib="movies" aria-haspopup="dialog">movies</button>, and the Bingo 2027 <a class="linkbtn" href="https://open.spotify.com/playlist/0IyA12csViMEIpq1MqNuFU?si=010cf6add4ad4674" target="_blank" rel="noopener">Spotify playlist</a>.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <h2 style="margin: 0; font-family: 'La Belle Aurore', cursive; font-weight: 400; font-size: 32px; line-height: 1.2">Rules</h2>
 <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.55; display: flex; flex-direction: column; gap: 4px">
-<li>One square per day.</li>
-<li>No double daubing: one experience completes one square.</li>
-<li>Be true to the intent of the square, and get creative with photos.</li>
+<li>You can only daub one square per day.</li>
+<li>No double daubing: one experience can only be used to daub one square.</li>
 <li>Try to post your update within the same month you completed the activity.</li>
+<li>Be true to the intent of the square, and get creative with photos.</li>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'La Belle Aurore', cursive; font-weight: 400; font-size: 32px; line-height: 1.2">Achievements</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.55; display: flex; flex-direction: column; gap: 4px">
+<li><b>One row:</b> kudos and awesomeness.</li>
+<li><b>Both diagonals:</b> you're serious (there <em>may</em> be prizes).</li>
+<li><b>BINGO Blackout:</b> a prize and the title of Bingo 2027 champion for whoever finishes first. You have to call it with much fanfare in the channel!</li>
 </ul>
 </div>
 </section>
@@ -196,7 +203,7 @@ var ORDER = [
 var WOBBLES = ['255px 15px 225px 15px / 15px 225px 15px 255px', '15px 255px 15px 225px / 225px 15px 255px 15px', '225px 15px 255px 15px / 15px 255px 15px 225px', '15px 225px 15px 255px / 255px 15px 225px 15px'];
 // Longer heading for the back of a card, when the front needs a shorter one.
 var BACK_TITLES = { 43: 'Celebrate South African Heritage Day' };
-var BACKS = ["Outer, inner, personal, other...","Two of a kind.","Give an old thing a second life, or make something new.","Every song, start to finish.","Eat or drink something purple.","No swear words :)","A drawer, a closet, your whole life. Your call.","Go on, take a bite of somewhere else.","Any medium, any skill level.","Subtle is not an option.","Step outside and watch it happen. Through a window doesn’t count.","Do the planet a favour.","Boo appétit!","Plant and grow a flower from seed.","Big or small. It just has to be a surprise.","A new city, town or country you’ve never been to.","Get in or on the water.","Add another tool to your belt.","Quench your thirst in a refreshing new way.","Merhaba, Türkiye!","Each one suggested by a different participant.","You know the feeling!","Climb, hike or ride up somewhere high. No planes!","Ride or sail somewhere. You have to be on it and moving.","Made with your own two hands.","Write and post a real paper postcard to someone.","Participant or in-person spectator. Play, try or cheer on a sport.","New trail, fresh air, happy feet.","New = new to you.","Pick an (at least somewhat official) national or international food day.","Soak up some art, history or oddities.","Say brrr!","Spend a whole day in your PJs. No leaving the house.","Celebrate Irish culture on March 17th.","The bigger the bird, the better.","Must share it with the group as a video of you telling it.","Save something from the trash can.","A journey by car of at least 2 hours, with at least 1 stop to enjoy the sights along the way.","Capture a patriotic or cultural moment. Can be with any country’s flag.","Beep boop.","Cook or bake something for a life or family celebration. Can be with another Bingo player.","Permission to indulge.","Write and post a real paper Christmas card to someone.","September 24th. Also known as Braai Day, but celebrate as you wish!","Get creative.","Share something you learned by accident.","Each one suggested by a different participant.","Colour us impressed.","Have a roaring good time."];
+var BACKS = ["Outer, inner, personal, other...","Two of a kind.","Give an old thing a second life, or make something new.","Every song, start to finish. No skipping!","Eat or drink something purple.","No swear words :)","A drawer, a closet, your whole life. Your call.","Go on, take a bite of somewhere else.","Any medium, any skill level.","Subtle is not an option.","Step outside and watch it happen. Through a window doesn’t count.","Do the planet a favour.","Boo appétit!","Plant and grow a flower from seed.","Big or small. It just has to be a surprise.","A new city, town or country you’ve never been to.","Get in or on the water.","Add another tool to your belt.","Quench your thirst in a refreshing new way.","Merhaba, Türkiye!","Each one suggested by a different participant.","You know the feeling!","Climb, hike or ride up somewhere high. No planes!","Ride or sail somewhere. You have to be on it and moving.","Made with your own two hands.","Write and post a real paper postcard to someone.","Participant or in-person spectator. Play, try or cheer on a sport.","New trail, fresh air, happy feet.","New = new to you.","Pick an (at least somewhat official) national or international food day.","Soak up some art, history or oddities.","Say brrr!","Spend a whole day in your PJs. No leaving the house.","Celebrate Irish culture on March 17th.","The bigger the bird, the better.","Must share it with the group as a video of you telling it.","Save something from the trash can.","A journey by car of at least 2 hours, with at least 1 stop to enjoy the sights along the way.","Capture a patriotic or cultural moment. Can be with any country’s flag.","Beep boop.","Cook or bake something for a life or family celebration. Can be with another Bingo player.","Permission to indulge.","Write and post a real paper Christmas card to someone.","September 24th. Also known as Braai Day, but celebrate as you wish!","Get creative.","Share something you learned by accident.","Each one suggested by a different participant.","Colour us impressed.","Have a roaring good time."];
 var PHOTOS = {
   1: { src: 'images/twins.jpg', key: 'twins', x: 50, y: 55, zoom: 1.25 },
   2: { src: 'images/upcycle.jpg', key: 'build', x: 50, y: 36, zoom: 1 },
@@ -283,7 +290,7 @@ var PHOTOS = {
           style: 'position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 92px; box-sizing: border-box; padding: 4px 8px; border: none; background: transparent; cursor: pointer; font-family: inherit; color: #2B2A27' }, [
           el('span', { text: p.name, style: "font-family: 'La Belle Aurore', cursive; font-weight: 400; font-size: 26px; line-height: 34px; white-space: nowrap; color: " + (on ? p.ring : 'inherit') }),
           el('span', { style: 'position: relative; display: block; margin: -2px 0 7px' }, [
-          el('span', { 'class': 'av', style: 'display: block; width: 76px; height: 76px; box-sizing: border-box; border-radius: 50%; border: 5px solid ' + p.ring + '; overflow: hidden; transition: transform .15s ease, box-shadow .15s ease' + (on ? '; transform: scale(1.14); box-shadow: 0 4px 12px rgba(43, 42, 39, 0.28)' : '') }, [
+          el('span', { 'class': 'av', style: 'display: block; width: 76px; height: 76px; box-sizing: border-box; border-radius: 50%; border: 5px solid ' + p.ring + '; overflow: hidden' }, [
             el('img', { src: p.src, alt: '', style: 'display: block; width: 100%; height: 100%; object-fit: cover; transform: translate(' + (p.dx || 0) + '%, ' + (p.dy || 0) + '%) scale(' + (p.zoom || 1.18) + ')' })
           ])
           ]),
@@ -297,13 +304,11 @@ var PHOTOS = {
     // Buttons on the back of three cards: square index -> label, plus a pop-up to open or a link.
     // title (optional) replaces the heading on the back only.
     var CARD_ACTIONS = {
-      // Playlist is off for now. To turn it back on: label 'Open playlist', and remove soon: true.
-      3: { label: 'Coming soon', soon: true, href: 'https://open.spotify.com/playlist/0IyA12csViMEIpq1MqNuFU?si=010cf6add4ad4674' },
+      3: { label: 'Open playlist', href: 'https://open.spotify.com/playlist/0IyA12csViMEIpq1MqNuFU?si=010cf6add4ad4674' },
       20: { title: 'Watch 3 Bingo movies', label: 'Show movie options', lib: 'movies' },
       46: { title: 'Read 3 Bingo books', label: 'Show book options', lib: 'books' }
     };
     function cardAction(a) {
-      if (a.soon) return el('span', { 'class': 'cardbtn off', text: a.label });
       return a.href ? el('a', { 'class': 'cardbtn', href: a.href, target: '_blank', rel: 'noopener', text: a.label })
                     : el('button', { 'class': 'cardbtn', type: 'button', 'data-lib': a.lib, 'aria-haspopup': 'dialog', text: a.label });
     }
