@@ -294,7 +294,6 @@ var PHOTOS = {
         var shown = selected ? ids.filter(function (x) { return x === selected; }) : ids;
         var ph = PHOTOS[i];
         var radius = '8px';
-        var tilt = (((i * 3 + Math.floor(i / 7)) % 2) ? 1 : -1) * 1.2;
         var size = 16;
         var pos = ph ? ph.x + '% ' + ph.y + '%' : '50% 50%';
 
@@ -315,7 +314,7 @@ var PHOTOS = {
 
         var front = el('span', { 'class': 'face', style: 'position: absolute; inset: 0; display: flex; flex-direction: column; gap: 5px; padding: clamp(4px, 0.5vw, 7px); border: none; border-radius: ' + radius + '; background: ' + (isDiag(i) ? DIAG_BG : '#FCFBF7') + '; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden' }, [
           photoBox,
-          el('span', { text: t, style: 'flex: none; min-height: 2.4em; display: flex; align-items: center; justify-content: center; font-size: ' + size + 'px; line-height: 1.2; text-wrap: balance; white-space: pre-line; opacity: ' + (done ? '0.5' : '1') + '; height: 48px; transform: rotate(' + tilt + 'deg)' })
+          el('span', { text: t, style: 'flex: none; min-height: 2.4em; display: flex; align-items: center; justify-content: center; font-size: ' + size + 'px; line-height: 1.2; text-wrap: balance; white-space: pre-line; opacity: ' + (done ? '0.5' : '1') + '; height: 48px' })
         ]);
 
         var back = el('span', { 'class': 'face back', style: 'position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: clamp(8px, 1vw, 14px); border: none; border-radius: ' + radius + '; background: ' + BACK_BGS[i % 6] + '; color: #FFFFFF; overflow: hidden; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden' }, [
