@@ -47,6 +47,7 @@ html:has(.lib[open]){overflow:hidden}
 .libgrid a span{color:#5A5852;font-size:13px}
 .cardbtn{display:block;align-self:center;box-sizing:border-box;margin-top:4px;padding:6px 9px;border:0;border-radius:99px;background:#FCFBF7;color:#2B2A27;white-space:nowrap;font:700 12px/1.25 'Nunito',system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
 .cardbtn:hover{background:#fff;color:#2B2A27;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.cardbtn.off,.cardbtn.off:hover{background:rgba(255,255,255,.22);color:#fff;box-shadow:none;cursor:default}
 .cardbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .soon{display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.3;color:#5A5852}
 .soon span{font-size:13px}
@@ -98,7 +99,7 @@ html:has(.lib[open]){overflow:hidden}
 <div style="display: flex; flex-direction: column; gap: 6px">
 <h2 style="margin: 0; font-family: 'La Belle Aurore', cursive; font-weight: 400; font-size: 32px; line-height: 1.2">How to play</h2>
 <p style="margin: 0; font-size: 15px; line-height: 1.55">When you complete a square, share a photo or video related to it in the Signal group chat. Bingo Management (aka Anita) updates this board to keep track of everyone's progress.</p>
-<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.55">See recommended <button class="linkbtn" type="button" data-lib="books" aria-haspopup="dialog">books</button> and <button class="linkbtn" type="button" data-lib="movies" aria-haspopup="dialog">movies</button>, and the Bingo 2027 <a class="linkbtn" href="https://open.spotify.com/playlist/0IyA12csViMEIpq1MqNuFU?si=010cf6add4ad4674" target="_blank" rel="noopener">Spotify playlist</a>.</p>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.55">See recommended <button class="linkbtn" type="button" data-lib="books" aria-haspopup="dialog">books</button> and <button class="linkbtn" type="button" data-lib="movies" aria-haspopup="dialog">movies</button>, and the Bingo 2027 Spotify playlist (coming soon).</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <h2 style="margin: 0; font-family: 'La Belle Aurore', cursive; font-weight: 400; font-size: 32px; line-height: 1.2">Achievements</h2>
@@ -296,11 +297,13 @@ var PHOTOS = {
     // Buttons on the back of three cards: square index -> label, plus a pop-up to open or a link.
     // title (optional) replaces the heading on the back only.
     var CARD_ACTIONS = {
-      3: { label: 'Open playlist', href: 'https://open.spotify.com/playlist/0IyA12csViMEIpq1MqNuFU?si=010cf6add4ad4674' },
+      // Playlist is off for now. To turn it back on: label 'Open playlist', and remove soon: true.
+      3: { label: 'Coming soon', soon: true, href: 'https://open.spotify.com/playlist/0IyA12csViMEIpq1MqNuFU?si=010cf6add4ad4674' },
       20: { title: 'Watch 3 Bingo movies', label: 'Show movie options', lib: 'movies' },
       46: { title: 'Read 3 Bingo books', label: 'Show book options', lib: 'books' }
     };
     function cardAction(a) {
+      if (a.soon) return el('span', { 'class': 'cardbtn off', text: a.label });
       return a.href ? el('a', { 'class': 'cardbtn', href: a.href, target: '_blank', rel: 'noopener', text: a.label })
                     : el('button', { 'class': 'cardbtn', type: 'button', 'data-lib': a.lib, 'aria-haspopup': 'dialog', text: a.label });
     }
