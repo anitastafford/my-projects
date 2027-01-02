@@ -25,10 +25,10 @@ a{color:#3F3E3A}a:hover{color:#1F1E1B}
 .show-backs .flip{transform:rotateY(180deg)}
 @media (prefers-reduced-motion:reduce){.flip{transition:none!important}}
 .av{transition:transform .45s cubic-bezier(.3,1.3,.5,1),box-shadow .45s ease;will-change:transform}
-.who[aria-pressed="true"] .av{transform:scale(1.14);box-shadow:0 4px 12px rgba(43,42,39,.28)}
+.who[aria-pressed="true"] .av{transition:transform .6s cubic-bezier(.25,.8,.3,1),box-shadow .6s ease;transform:scale(1.14);box-shadow:0 4px 12px rgba(43,42,39,.28)}
 .who:hover .av,.who:focus-visible .av{transform:rotate(-8deg) scale(1.12);box-shadow:0 6px 14px rgba(43,42,39,.26)}
-.who[aria-pressed="true"]:hover .av{transform:rotate(-8deg) scale(1.14)}
-@media (prefers-reduced-motion:reduce){.av{transition:none}}
+.who[aria-pressed="true"]:hover .av{transform:scale(1.18)}
+@media (prefers-reduced-motion:reduce){.av,.who[aria-pressed="true"] .av{transition:none}}
 .linkbtn{padding:0;border:0;background:none;color:#24408E;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 a.linkbtn:hover,.linkbtn:hover{color:#2B2A27}
 .lib{width:min(1000px,calc(100% - 48px));max-height:calc(100dvh - 48px);padding:0;border:0;border-radius:8px;color:#2B2A27;font-family:'Nunito',system-ui,sans-serif;overflow:auto;overscroll-behavior:contain}
@@ -58,6 +58,7 @@ html:has(.lib[open]){overflow:hidden}
 .linkbtn:focus-visible,.libx:focus-visible,.libgrid a:focus-visible{outline:2px solid #B83227;outline-offset:3px}
 @media (pointer:coarse){.libgrid{grid-template-columns:1fr}.libin{font-size:28px}.libin h2{font-size:72px}.libgrid h3{font-size:52px}.libgrid a{font-size:26px}.libgrid a span{font-size:23px}.soon{font-size:26px}.soon span{font-size:23px}.libx{width:84px;height:84px;margin-bottom:-96px}.libx svg{width:42px;height:42px}.libin p{padding-right:300px}.libart{top:46px;right:130px;width:230px;height:200px}#movies .libart{right:150px}#books .libart{width:205px;height:157px;top:50px}}
 @media (prefers-reduced-motion:reduce){.libgrid a img{transition:none}}
+#sheet{transition:background-color .35s ease}@media (prefers-reduced-motion:reduce){#sheet{transition:none}}
 .cell{cursor:default}.cell:focus{outline:none}
 .cell:focus-visible .flip>.face{outline:2px solid #B83227;outline-offset:2px}
 </style>
@@ -87,7 +88,7 @@ html:has(.lib[open]){overflow:hidden}
 <p style="margin: 0; text-align: center; font-size: 15px; line-height: 1.55; color: #2B2A27">Hover over a card for more information. Click your photo to see what you've done and what's left.</p>
 <div id="people" style="margin-top: 4px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 8px">
 </div>
-<img src="images/drawing-6.png" alt="" style="position: absolute; left: -139px; top: -65px; width: 200px; pointer-events: none; transform: rotate(-5deg); opacity: 0.7; height: 139px"></section><main style="width: 1160px; align-self: center; flex-shrink: 0; position: relative; box-sizing: border-box; background: #2F3E5C; padding: 18px; border-radius: 16px; box-shadow: 0 18px 40px -18px rgba(60, 25, 15, 0.55); display: flex; flex-direction: column; gap: 12px">
+<img src="images/drawing-6.png" alt="" style="position: absolute; left: -139px; top: -65px; width: 200px; pointer-events: none; transform: rotate(-5deg); opacity: 0.7; height: 139px"></section><main id="sheet" style="width: 1160px; align-self: center; flex-shrink: 0; position: relative; box-sizing: border-box; background: #2F3E5C; padding: 18px; border-radius: 16px; box-shadow: 0 18px 40px -18px rgba(60, 25, 15, 0.55); display: flex; flex-direction: column; gap: 12px">
 
 <div class="can-flip" id="grid" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; background: transparent; border: none; border-radius: 0">
 
@@ -285,10 +286,9 @@ var PHOTOS = {
       PEOPLE.forEach(function (p) {
         var n = 0;
         Object.keys(state).forEach(function (k) { if (state[k].indexOf(p.id) !== -1) n++; });
-        var on = selected === p.id;
-        var btn = el('button', { 'class': 'who', 'aria-pressed': on ? 'true' : 'false', title: on ? 'Show everyone' : 'Show ' + p.name + '’s board',
+        var btn = el('button', { 'class': 'who', 'data-id': p.id,
           style: 'position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 92px; box-sizing: border-box; padding: 4px 8px; border: none; background: transparent; cursor: pointer; font-family: inherit; color: #2B2A27' }, [
-          el('span', { text: p.name, style: "font-family: 'La Belle Aurore', cursive; font-weight: 400; font-size: 26px; line-height: 34px; white-space: nowrap; color: " + (on ? p.ring : 'inherit') }),
+          el('span', { text: p.name, style: "font-family: 'La Belle Aurore', cursive; font-weight: 400; font-size: 26px; line-height: 34px; white-space: nowrap; transition: color .35s ease" }),
           el('span', { style: 'position: relative; display: block; margin: -2px 0 7px' }, [
           el('span', { 'class': 'av', style: 'display: block; width: 76px; height: 76px; box-sizing: border-box; border-radius: 50%; border: 5px solid ' + p.ring + '; overflow: hidden' }, [
             el('img', { src: p.src, alt: '', style: 'display: block; width: 100%; height: 100%; object-fit: cover; transform: translate(' + (p.dx || 0) + '%, ' + (p.dy || 0) + '%) scale(' + (p.zoom || 1.18) + ')' })
@@ -296,7 +296,7 @@ var PHOTOS = {
           ]),
           el('span', { text: n + ' / 49', style: 'font-size: 12px; color: #5A5852' })
         ]);
-        btn.addEventListener('click', function () { selected = on ? null : p.id; render(); });
+        btn.addEventListener('click', function () { selected = selected === p.id ? null : p.id; showSelected(); });
         wrap.appendChild(btn);
       });
     }
@@ -319,8 +319,6 @@ var PHOTOS = {
       ORDER.forEach(function (i, place) {
         var t = SQUARES[i];
         var ids = state[i] || [];
-        var done = !!selected && ids.indexOf(selected) !== -1;
-        var shown = selected ? ids.filter(function (x) { return x === selected; }) : ids;
         var ph = PHOTOS[i];
         var radius = '8px';
         var size = 16;
@@ -328,9 +326,9 @@ var PHOTOS = {
 
         var badges = el('span', { style: 'position: absolute; inset: -2.4cqw; display: grid; grid-template-columns: repeat(3, 31.5cqw); grid-template-rows: repeat(3, 31.5cqw); place-content: space-between; pointer-events: none' });
         DAUBER_ORDER.forEach(function (id, k) {
-          if (shown.indexOf(id) === -1) return;
+          if (ids.indexOf(id) === -1) return;
           var p = personById(id);
-          badges.appendChild(el('span', { title: p.name,
+          badges.appendChild(el('span', { title: p.name, 'data-daub': id,
             style: 'grid-column: ' + ((k % 3) + 1) + '; grid-row: ' + (Math.floor(k / 3) + 1) + '; width: 31.5cqw; height: 31.5cqw; box-sizing: border-box; border-radius: 50%; border: 2cqw solid ' + p.ring + '; overflow: hidden; justify-self: center; align-self: center; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3)' }, [
             el('img', { src: p.src, alt: p.name, style: 'display: block; width: 100%; height: 100%; object-fit: cover; transform: translate(' + (p.dx || 0) + '%, ' + (p.dy || 0) + '%) scale(' + (p.zoom || 1.18) + ')' })
           ]));
@@ -346,7 +344,7 @@ var PHOTOS = {
 
         var front = el('span', { 'class': 'face', style: 'position: absolute; inset: 0; display: flex; flex-direction: column; gap: 5px; padding: clamp(4px, 0.5vw, 7px); border: none; border-radius: ' + radius + '; background: ' + (isDiag(place) ? DIAG_BG : '#FCFBF7') + '; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden' }, [
           photoBox,
-          el('span', { text: t, style: 'flex: none; min-height: 2.4em; display: flex; align-items: center; justify-content: center; font-size: ' + size + 'px; line-height: 1.2; text-wrap: balance; white-space: pre-line; opacity: ' + (done ? '0.5' : '1') + '; height: 48px' })
+          el('span', { text: t, 'data-done': ids.join(' '), style: 'flex: none; min-height: 2.4em; display: flex; align-items: center; justify-content: center; font-size: ' + size + 'px; line-height: 1.2; text-wrap: balance; white-space: pre-line; height: 48px' })
         ]);
 
         var back = el('span', { 'class': 'face back', style: 'position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: clamp(8px, 1vw, 14px); border: none; border-radius: ' + radius + '; background: ' + BACK_BGS[place % 6] + '; color: #FFFFFF; overflow: hidden; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden' }, [
@@ -365,8 +363,37 @@ var PHOTOS = {
       });
     }
 
-    function render() { renderPeople(); renderGrid(); }
-    render();
+    // The sheet takes the selected person's ring colour; its note switches to dark text on light colours.
+    function renderSheet() {
+      var sheet = document.getElementById('sheet');
+      var p = selected && personById(selected);
+      sheet.style.background = p ? p.ring : PANEL;
+      var lum = [1, 3, 5].reduce(function (sum, at, k) {
+        var c = parseInt((p ? p.ring : PANEL).substr(at, 2), 16) / 255;
+        return sum + [0.2126, 0.7152, 0.0722][k] * (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+      }, 0);
+      sheet.querySelector('p').style.color = !p ? '#D3DAE6' : lum > 0.2 ? '#1F1E1B' : '#FFFFFF';
+    }
+
+    // A click only updates what changed. Rebuilding the photos here would cut their animation off.
+    function showSelected() {
+      document.querySelectorAll('.who').forEach(function (btn) {
+        var p = personById(btn.getAttribute('data-id'));
+        var on = selected === p.id;
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.title = on ? 'Show everyone' : 'Show ' + p.name + '’s board';
+        btn.firstChild.style.color = on ? p.ring : '#2B2A27';
+      });
+      document.querySelectorAll('[data-daub]').forEach(function (d) {
+        d.style.visibility = !selected || d.getAttribute('data-daub') === selected ? 'visible' : 'hidden';
+      });
+      document.querySelectorAll('[data-done]').forEach(function (t) {
+        t.style.opacity = selected && t.getAttribute('data-done').split(' ').indexOf(selected) !== -1 ? '0.5' : '1';
+      });
+      renderSheet();
+    }
+
+    renderPeople(); renderGrid(); showSelected();
 
     // Book and movie pop-ups: close with the X, Esc, or a click outside.
     function setUpLibrary(id, picks, order, base) {
