@@ -67,23 +67,23 @@ html:has(.lib[open]){overflow:hidden}
 
 
 
-<img src="images/drawing-1.png" alt="" style="position: absolute; left: 13px; top: 2479px; width: 106px; pointer-events: none; opacity: 0.6; height: 101px">
+<img src="images/drawing-1.png" alt="" style="position: absolute; left: calc(50% - 530px); top: 2370px; width: 106px; pointer-events: none; opacity: 0.6; height: 101px">
 
 
-<img src="images/drawing-2.png" alt="" style="position: absolute; left: 1126px; top: 389px; width: 120px; pointer-events: none; opacity: 0.6; height: 136px"><img src="images/drawing-3.png" alt="" style="position: absolute; left: 1171px; top: 2303px; width: 146px; height: 203px; pointer-events: none; opacity: 0.55"></div>
+<img src="images/drawing-2.png" alt="" style="position: absolute; left: calc(50% + 460px); top: 329px; width: 120px; pointer-events: none; opacity: 0.6; height: 136px"><img src="images/drawing-3.png" alt="" style="position: absolute; left: calc(50% + 475px); top: 2148px; width: 146px; height: 203px; pointer-events: none; opacity: 0.55"></div>
 
 <div style="position: relative; max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; width: 1128px; height: 2696px">
 <header style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; position: relative">
 <h1 style="margin: 0; font-family: 'Gaegu', 'Segoe Print', cursive; font-weight: 700; font-size: clamp(72px, 9.6vw, 124px); line-height: 1; letter-spacing: -0.06em; color: #2B2A27">BINGO 2027</h1>
 <p style="margin: 10px 0 0; max-width: 100%; font-size: 18px; line-height: 1.55; text-wrap: pretty; width: 760px">The goal of 2027 Bingo is to encourage us to live more broadly and share the year's experiences. Some squares are very specific and others are intentionally vague to let people make them their own.</p>
 <svg class="uline" viewBox="0 0 300 14" aria-hidden="true" style="width: 300px; height: 14px; margin-top: 14px"><path d="M4 9 C60 3 140 12 200 6 C240 3 270 8 296 5"></path><path d="M30 12 C90 8 170 13 260 9"></path></svg>
-<img src="images/drawing-4.png" alt="" style="position: absolute; left: 0px; top: -26px; width: 154px; pointer-events: none; opacity: 0.7; height: 139px"><img src="images/drawing-5.png" alt="" style="position: absolute; left: 871px; top: 63px; width: 216px; pointer-events: none; opacity: 0.7; height: 146px"></header>
+<img src="images/drawing-4.png" alt="" style="position: absolute; left: 0px; top: -26px; width: 154px; pointer-events: none; opacity: 0.7; height: 139px"><img src="images/drawing-5.png" alt="" style="position: absolute; left: 871px; top: 39px; width: 216px; pointer-events: none; opacity: 0.7; height: 146px"></header>
 
 <section style="display: flex; flex-direction: column; align-items: center; gap: 12px; position: relative">
 <p style="margin: 0; text-align: center; font-size: 15px; line-height: 1.55; color: #2B2A27">Hover over a card for more information. Click your photo to see what you've done and what's left.</p>
 <div id="people" style="margin-top: 4px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 8px">
 </div>
-<img src="images/drawing-6.png" alt="" style="position: absolute; left: -139px; top: -41px; width: 200px; pointer-events: none; transform: rotate(-5deg); opacity: 0.7; height: 139px"></section><main style="width: 1160px; align-self: center; flex-shrink: 0; position: relative; box-sizing: border-box; background: #2F3E5C; padding: 18px; border-radius: 16px; box-shadow: 0 18px 40px -18px rgba(60, 25, 15, 0.55); display: flex; flex-direction: column; gap: 12px">
+<img src="images/drawing-6.png" alt="" style="position: absolute; left: -139px; top: -65px; width: 200px; pointer-events: none; transform: rotate(-5deg); opacity: 0.7; height: 139px"></section><main style="width: 1160px; align-self: center; flex-shrink: 0; position: relative; box-sizing: border-box; background: #2F3E5C; padding: 18px; border-radius: 16px; box-shadow: 0 18px 40px -18px rgba(60, 25, 15, 0.55); display: flex; flex-direction: column; gap: 12px">
 
 <div class="can-flip" id="grid" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; background: transparent; border: none; border-radius: 0">
 
@@ -110,12 +110,12 @@ html:has(.lib[open]){overflow:hidden}
 <li>One square per day.</li>
 <li>No double daubing: one experience completes one square.</li>
 <li>Be true to the intent of the square, and get creative with photos.</li>
-<li>Please try to post your updates close to when you completed the activity.</li>
+<li>Try to post your update within the same month you completed the activity.</li>
 </ul>
 </div>
 </section>
 
-<img src="images/drawing-7.png" alt="" style="position: absolute; top: 2642px; width: 137px; height: 101px; pointer-events: none; opacity: 0.8; transform: rotate(6deg); left: 466px"></div>
+<img src="images/drawing-7.png" alt="" style="position: absolute; top: 2402px; width: 137px; height: 101px; pointer-events: none; opacity: 0.8; transform: rotate(6deg); left: 466px"></div>
 </div>
 
 <dialog class="lib" id="books" aria-labelledby="bookstitle">
@@ -149,10 +149,14 @@ var PEOPLE = [
   { id: 'max', name: 'Max', ring: '#5E9A1C', src: 'images/face-max.jpg', dy: -4 },
   { id: 'mila', name: 'Mila', ring: '#FF79B5', src: 'images/face-mila.jpg', zoom: 1.28 },
   { id: 'kaleb', name: 'Kaleb', ring: '#FF8A14', src: 'images/face-kaleb.jpg' },
-  { id: 'mystery', name: 'TBC', ring: '#8F8D87', src: 'images/face-mystery.svg', zoom: 1 } // placeholder player
+  { id: 'suzet', name: 'Suzet', ring: '#F0C010', src: 'images/face-suzet.jpg', zoom: 1 },
+  { id: 'nico', name: 'Nico', ring: '#D8392B', src: 'images/face-nico.jpg', zoom: 1 }
 ];
 // Bingo library: [title, author or year, thumbnail in images/library, Goodreads or IMDb page], grouped by who suggested it.
 // Anyone with fewer than 3 picks gets "coming soon" placeholders for the rest.
+// Order people appear in each pop-up.
+var BOOKS_ORDER = ['mila', 'nico', 'anita', 'kaleb', 'suzet', 'maya', 'max', 'shawn', 'marie'];
+var MOVIES_ORDER = ['shawn', 'suzet', 'max', 'marie', 'maya', 'nico', 'anita', 'kaleb', 'mila'];
 var BOOKS = {
   maya: [['The Bell Jar', 'Sylvia Plath', 'book-bell-jar', '56616095-the-bell-jar'], ['The Time Keeper', 'Mitch Albom', 'book-time-keeper', '13624688-the-time-keeper'], ['To Kill a Mockingbird', 'Harper Lee', 'book-mockingbird', '56916837-to-kill-a-mockingbird']],
   anita: [['Maybe You Should Talk to Someone', 'Lori Gottlieb', 'book-talk-to-someone', '37570546-maybe-you-should-talk-to-someone'], ['Notes on a Nervous Planet', 'Matt Haig', 'book-nervous-planet', '40404801-notes-on-a-nervous-planet'], ['The Thursday Murder Club', 'Richard Osman (or any other in the series)', 'book-thursday-murder-club', '46000520-the-thursday-murder-club']],
@@ -161,7 +165,8 @@ var BOOKS = {
   mila: [['The Light in Hidden Places', 'Sharon Cameron', 'book-light-in-hidden-places', '44575063-the-light-in-hidden-places'], ['Judge Stone', 'Viola Davis and James Patterson', 'book-judge-stone', '242445212-judge-stone'], ['Three Sisters', 'Heather Morris', 'book-three-sisters', '56269187-three-sisters']],
   kaleb: [['The Bible', 'Our Lord and Savior', 'book-bible', '1923820.The_Holy_Bible'], ['The Fire Thief', 'Terry Deary', 'book-fire-thief', '1253424.The_Fire_Thief'], ['The Richest Man in Babylon', 'George S. Clason', 'book-richest-man', '43097201-the-richest-man-in-babylon']],
   shawn: [['Unbroken', 'Laura Hillenbrand', 'book-unbroken', '8664353-unbroken'], ['Stiff', 'Mary Roach', 'book-stiff', '56769575-stiff'], ['The Long Way to a Small, Angry Planet', 'Becky Chambers', 'book-long-way', '22733729-the-long-way-to-a-small-angry-planet']],
-  mystery: []
+  suzet: [['Mere Christianity', 'C.S. Lewis', 'book-mere-christianity', '11144'], ['How to Hug a Porcupine', 'Debbie Joffe Ellis', 'book-hug-a-porcupine', '19288870-how-to-hug-a-porcupine'], ['The Lost Bookshop', 'Evie Woods', 'book-lost-bookshop', '65137920-the-lost-bookshop']],
+  nico: [['Twice', 'Mitch Albom', 'book-twice', '223688905-twice'], ['Confessions', 'Saint Augustine', 'book-confessions', '27037.Confessions'], ['Man’s Search for Meaning', 'Viktor E. Frankl', 'book-mans-search', '4069.Man_s_Search_for_Meaning']]
 };
 var MOVIES = {
   maya: [['The Proposal', '2009', 'movie-proposal', 'tt1041829'], ['Pride and Prejudice', '1995, 6-part BBC series', 'movie-pride-and-prejudice', 'tt0112130'], ['The Sound of Music', '1965', 'movie-sound-of-music', 'tt0059742']],
@@ -171,14 +176,27 @@ var MOVIES = {
   mila: [['How to Lose a Guy in 10 Days', '2003', 'movie-10-days', 'tt0251127'], ['The Equalizer', '2014', 'movie-equalizer', 'tt0455944'], ['The Sound of Music', '1965', 'movie-sound-of-music', 'tt0059742']],
   kaleb: [['Remember the Titans', '2000', 'movie-titans', 'tt0210945'], ['Coach Carter', '2005', 'movie-coach-carter', 'tt0393162'], ['Interstellar', '2014', 'movie-interstellar', 'tt0816692']],
   shawn: [['Hot Fuzz', '2007', 'movie-hot-fuzz', 'tt0425112'], ['Dungeons & Dragons: Honor Among Thieves', '2023', 'movie-dungeons-and-dragons', 'tt2906216'], ['Godzilla Minus One', '2023', 'movie-godzilla-minus-one', 'tt23289160']],
-  mystery: []
+  suzet: [['The Holiday', '2006', 'movie-the-holiday', 'tt0457939'], ['The Guernsey Literary and Potato Peel Pie Society', '2018', 'movie-guernsey', 'tt1289403'], ['Patch Adams', '1998', 'movie-patch-adams', 'tt0129290']],
+  nico: [['Patch Adams', '1998', 'movie-patch-adams', 'tt0129290'], ['Skyfall', '2012', 'movie-skyfall', 'tt1074638'], ['The Eighth Day', '1996', 'movie-eighth-day', 'tt0116581']]
 };
 var SQUARES = ['Space','Twins','Upcycle or build something','Listen to the full Bingo playlist','Consume purple','Share a great foreign word','Organize it!','Try a new culture-specific food','Draw or paint something','Experience neon','Savour a sunset or sunrise','Eco warrior','Eat a ghost','Seed to blossom','Surprise someone with a gift','Travel somewhere new','Water activity','Learn a new skill','Try a new beverage','Celebrate Turkish culture','Watch 3 Bingo library movies','Lekker','Awe-inspiring view from above','Boat, bike or bus','Handcraft something','Send a postcard','Sport','Take a hike somewhere new','Support a new small business','Celebrate a national food day','Visit a museum or gallery','Winter wonder-selfie','Pyjama day','Celebrate St. Paddy’s Day','That’s a big bird','Share a joke','Fix a broken thing','Go on a roadtrip','Selfie with a flag','Robot encounter','Prepare a celebratory food','Eat a lot of pudding','Send a Christmas card','Re-watch a TV show','Celebrate bubbles','Today I learned','Read 3 Bingo library books','Nature’s spectacular palette','Take a selfie with a dinosaur'];
+// Where each square sits on the board, left to right, top to bottom. Numbers are positions in SQUARES (0-48),
+// so photos, card backs, buttons and daubs all follow their square if this order changes.
+// Balanced so every row, column and diagonal has one big-effort square and at most two easy ones.
+var ORDER = [
+  4, 44, 1, 37, 17, 31, 2,
+  35, 46, 45, 38, 12, 8, 32,
+  0, 29, 16, 21, 20, 28, 22,
+  36, 3, 15, 26, 6, 7, 5,
+  33, 34, 18, 43, 48, 23, 24,
+  39, 25, 14, 40, 10, 30, 13,
+  11, 47, 19, 27, 9, 42, 41
+];
 var WOBBLES = ['255px 15px 225px 15px / 15px 225px 15px 255px', '15px 255px 15px 225px / 225px 15px 255px 15px', '225px 15px 255px 15px / 15px 255px 15px 225px', '15px 225px 15px 255px / 255px 15px 225px 15px'];
 var BACKS = ["Outer, inner, personal, other...","Two of a kind.","Give an old thing a second life, or make something new.","Every song, start to finish.","Eat or drink something purple.","No swear words :)","A drawer, a closet, your whole life. Your call.","Go on, take a bite of somewhere else.","Any medium, any skill level.","Subtle is not an option.","Step outside and watch it happen. Through a window doesn’t count.","Do the planet a favour.","Boo appétit!","Plant and grow a flower from seed.","Big or small. It just has to be a surprise.","A new city, town or country you’ve never been to.","Get in or on the water.","Add another tool to your belt.","Quench your thirst in a refreshing new way.","Merhaba, Türkiye!","Each one suggested by a different participant.","You know the feeling!","Climb, hike or ride up somewhere high. No planes!","Ride or sail somewhere. You have to be on it and moving.","Made with your own two hands.","Write and post a real paper postcard to someone.","Participant or in-person spectator. Play, try or cheer on a sport.","New trail, fresh air, happy feet.","New = new to you.","Pick an (at least somewhat official) national or international food day.","Soak up some art, history or oddities.","Say brrr!","Spend a whole day in your PJs. No leaving the house.","Celebrate Irish culture on March 17th.","The bigger the bird, the better.","Must share it with the group as a video of you telling it.","Save something from the trash can.","A journey by car of at least 2 hours, with at least 1 stop to enjoy the sights along the way.","Capture a patriotic or cultural moment. Can be with any country’s flag.","Beep boop.","Cook or bake something for a life or family celebration. Can be with another Bingo player.","Permission to indulge.","Write and post a real paper Christmas card to someone.","Revisit a favourite or something from your childhood.","Get creative.","Share something you learned by accident.","Each one suggested by a different participant.","Colour us impressed.","Have a roaring good time."];
 var PHOTOS = {
   1: { src: 'images/twins.jpg', key: 'twins', x: 50, y: 55, zoom: 1.25 },
-  2: { src: 'images/build.png', key: 'build', x: 28, y: 56, zoom: 1.2 },
+  2: { src: 'images/upcycle.jpg', key: 'build', x: 50, y: 36, zoom: 1 },
   29: { src: 'images/food.jpg', key: 'food', x: 50, y: 51, zoom: 1 },
   8: { src: 'images/draw.webp', key: 'draw', x: 45, y: 50, zoom: 1 },
   12: { src: 'images/ghost.jpg', key: 'ghost', x: 42, y: 37, zoom: 1.2 },
@@ -228,11 +246,11 @@ var PHOTOS = {
   40: { src: 'images/cake.jpg', key: 'cake', x: 50, y: 57, zoom: 1 }
 };
 
-    // Board state: square index (0-48) -> ids of everyone who has daubed it.
+    // Board state: square number in SQUARES (0-48), not its place on the board -> ids of everyone who has daubed it.
     // Anita updates this as squares are completed.
     var state = {};
 
-    var DAUBER_ORDER = ['maya', 'anita', 'shawn', 'marie', 'max', 'mila', 'kaleb', 'mystery'];
+    var DAUBER_ORDER = ['maya', 'anita', 'shawn', 'marie', 'max', 'mila', 'kaleb', 'suzet', 'nico'];
     var selected = null;
     var PANEL = '#2F3E5C';
     var DIAG_BG = 'color-mix(in srgb, ' + PANEL + ' 15%, #FFFFFF)';
@@ -288,7 +306,8 @@ var PHOTOS = {
     function renderGrid() {
       var grid = document.getElementById('grid');
       grid.innerHTML = '';
-      SQUARES.forEach(function (t, i) {
+      ORDER.forEach(function (i, place) {
+        var t = SQUARES[i];
         var ids = state[i] || [];
         var done = !!selected && ids.indexOf(selected) !== -1;
         var shown = selected ? ids.filter(function (x) { return x === selected; }) : ids;
@@ -297,12 +316,12 @@ var PHOTOS = {
         var size = 16;
         var pos = ph ? ph.x + '% ' + ph.y + '%' : '50% 50%';
 
-        var badges = el('span', { style: 'position: absolute; top: 8px; right: 4cqw; bottom: 8px; left: 4cqw; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto auto; align-content: space-between; pointer-events: none' });
+        var badges = el('span', { style: 'position: absolute; top: 8px; right: 4cqw; bottom: 8px; left: 4cqw; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: auto auto; align-content: space-between; pointer-events: none' });
         DAUBER_ORDER.forEach(function (id, k) {
           if (shown.indexOf(id) === -1) return;
           var p = personById(id);
           badges.appendChild(el('span', { title: p.name,
-            style: 'grid-column: ' + ((k % 4) + 1) + '; grid-row: ' + (Math.floor(k / 4) + 1) + '; width: 22cqw; height: 22cqw; box-sizing: border-box; border-radius: 50%; border: 2cqw solid ' + p.ring + '; overflow: hidden; justify-self: center; align-self: center; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3)' }, [
+            style: 'grid-column: ' + ((k % 5) + 1) + '; grid-row: ' + (Math.floor(k / 5) + 1) + '; width: 18cqw; height: 18cqw; box-sizing: border-box; border-radius: 50%; border: 1.7cqw solid ' + p.ring + '; overflow: hidden; justify-self: center; align-self: center; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3)' }, [
             el('img', { src: p.src, alt: p.name, style: 'display: block; width: 100%; height: 100%; object-fit: cover; transform: translate(' + (p.dx || 0) + '%, ' + (p.dy || 0) + '%) scale(' + (p.zoom || 1.18) + ')' })
           ]));
         });
@@ -312,12 +331,12 @@ var PHOTOS = {
           badges
         ]);
 
-        var front = el('span', { 'class': 'face', style: 'position: absolute; inset: 0; display: flex; flex-direction: column; gap: 5px; padding: clamp(4px, 0.5vw, 7px); border: none; border-radius: ' + radius + '; background: ' + (isDiag(i) ? DIAG_BG : '#FCFBF7') + '; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden' }, [
+        var front = el('span', { 'class': 'face', style: 'position: absolute; inset: 0; display: flex; flex-direction: column; gap: 5px; padding: clamp(4px, 0.5vw, 7px); border: none; border-radius: ' + radius + '; background: ' + (isDiag(place) ? DIAG_BG : '#FCFBF7') + '; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden' }, [
           photoBox,
           el('span', { text: t, style: 'flex: none; min-height: 2.4em; display: flex; align-items: center; justify-content: center; font-size: ' + size + 'px; line-height: 1.2; text-wrap: balance; white-space: pre-line; opacity: ' + (done ? '0.5' : '1') + '; height: 48px' })
         ]);
 
-        var back = el('span', { 'class': 'face back', style: 'position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: clamp(8px, 1vw, 14px); border: none; border-radius: ' + radius + '; background: ' + BACK_BGS[i % 6] + '; color: #FFFFFF; overflow: hidden; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden' }, [
+        var back = el('span', { 'class': 'face back', style: 'position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: clamp(8px, 1vw, 14px); border: none; border-radius: ' + radius + '; background: ' + BACK_BGS[place % 6] + '; color: #FFFFFF; overflow: hidden; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden' }, [
           el('span', { text: (CARD_ACTIONS[i] && CARD_ACTIONS[i].title) || t, style: "font-family: 'La Belle Aurore', cursive; font-size: clamp(18px, 2vw, 25px); line-height: 1.05; text-wrap: balance; white-space: pre-line; margin: 0 -4px 8px; transform: rotate(-5deg)" }),
           el('span', { text: BACKS[i] || '', style: 'font-size: clamp(10px, 0.95vw, 13px); line-height: 1.4; color: rgba(255, 255, 255, 0.9); text-wrap: pretty; white-space: pre-line' }),
           CARD_ACTIONS[i] ? cardAction(CARD_ACTIONS[i]) : null
@@ -337,10 +356,9 @@ var PHOTOS = {
     render();
 
     // Book and movie pop-ups: close with the X, Esc, or a click outside.
-    function setUpLibrary(id, picks, base) {
+    function setUpLibrary(id, picks, order, base) {
       var dlg = document.getElementById(id), grid = dlg.querySelector('.libgrid');
-      PEOPLE.forEach(function (p) {
-        if (!picks[p.id]) return;
+      order.map(personById).forEach(function (p) {
         grid.appendChild(el('section', {}, [
           el('h3', { text: p.name, style: 'color: ' + p.ring }),
           el('ul', {}, [0, 1, 2].map(function (k) {
@@ -360,8 +378,8 @@ var PHOTOS = {
       dlg.querySelector('.libx').addEventListener('click', function () { dlg.close(); });
       dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
     }
-    setUpLibrary('books', BOOKS, 'https://www.goodreads.com/book/show/');
-    setUpLibrary('movies', MOVIES, 'https://www.imdb.com/title/');
+    setUpLibrary('books', BOOKS, BOOKS_ORDER, 'https://www.goodreads.com/book/show/');
+    setUpLibrary('movies', MOVIES, MOVIES_ORDER, 'https://www.imdb.com/title/');
 </script>
 </body>
 </html>
