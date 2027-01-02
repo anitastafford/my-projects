@@ -318,18 +318,21 @@ var PHOTOS = {
         var size = 16;
         var pos = ph ? ph.x + '% ' + ph.y + '%' : '50% 50%';
 
-        var badges = el('span', { style: 'position: absolute; top: 8px; right: 4cqw; bottom: 8px; left: 4cqw; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: auto auto; align-content: space-between; pointer-events: none' });
+        var badges = el('span', { style: 'position: absolute; inset: -2.4cqw; display: grid; grid-template-columns: repeat(3, 31.5cqw); grid-template-rows: repeat(3, 31.5cqw); place-content: space-between; pointer-events: none' });
         DAUBER_ORDER.forEach(function (id, k) {
           if (shown.indexOf(id) === -1) return;
           var p = personById(id);
           badges.appendChild(el('span', { title: p.name,
-            style: 'grid-column: ' + ((k % 5) + 1) + '; grid-row: ' + (Math.floor(k / 5) + 1) + '; width: 18cqw; height: 18cqw; box-sizing: border-box; border-radius: 50%; border: 1.7cqw solid ' + p.ring + '; overflow: hidden; justify-self: center; align-self: center; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3)' }, [
+            style: 'grid-column: ' + ((k % 3) + 1) + '; grid-row: ' + (Math.floor(k / 3) + 1) + '; width: 31.5cqw; height: 31.5cqw; box-sizing: border-box; border-radius: 50%; border: 2cqw solid ' + p.ring + '; overflow: hidden; justify-self: center; align-self: center; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3)' }, [
             el('img', { src: p.src, alt: p.name, style: 'display: block; width: 100%; height: 100%; object-fit: cover; transform: translate(' + (p.dx || 0) + '%, ' + (p.dy || 0) + '%) scale(' + (p.zoom || 1.18) + ')' })
           ]));
         });
 
-        var photoBox = el('span', { style: 'position: relative; flex: 1 1 auto; min-height: 0; border-radius: 3px; overflow: hidden; border: ' + (ph ? 'none' : '1.2px dashed #B3AEA3') + '; container-type: inline-size' }, [
-          ph ? el('img', { src: ph.src, alt: '', style: 'position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: ' + pos + '; transform: scale(' + (ph.zoom || 1) + '); transform-origin: ' + pos }) : null,
+        var photoBox = el('span', { style: 'position: relative; flex: 1 1 auto; min-height: 0; border-radius: 3px; border: ' + (ph ? 'none' : '1.2px dashed #B3AEA3') + '; container-type: inline-size' }, [
+          // The picture is clipped on its own, so daubs can spill over its edge.
+          ph ? el('span', { style: 'position: absolute; inset: 0; border-radius: 3px; overflow: hidden' }, [
+            el('img', { src: ph.src, alt: '', style: 'position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: ' + pos + '; transform: scale(' + (ph.zoom || 1) + '); transform-origin: ' + pos })
+          ]) : null,
           badges
         ]);
 
