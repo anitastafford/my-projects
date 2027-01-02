@@ -18,7 +18,7 @@
       margin: 0;
       padding: 40px 20px 80px;
     }
-    .back {
+    .next-year {
       display: block;
       color: #666;
       text-decoration: none;
@@ -26,6 +26,18 @@
       text-align: center;
       max-width: 1200px;
       margin: 0 auto;
+    }
+    .wrapped {
+      display: block;
+      width: min(100%, 540px);
+      margin: 32px auto 0;
+    }
+    .wrapped img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
     }
     .footer-divider {
       max-width: 1200px;
@@ -50,6 +62,14 @@
       font-weight: 400;
       line-height: 1.2;
       color: #333;
+    }
+    .winner {
+      display: block;
+      width: min(100%, 440px);
+      height: auto;
+      margin: 0 auto 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
     }
     .daubers {
       max-width: 1400px;
@@ -97,6 +117,30 @@
     }
     .dauber.selected img {
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+    /* Crown for a completed board. Sits on the head and pokes out of the circle. */
+    .dauber-photo {
+      position: relative;
+      display: block;
+    }
+    .dauber-crown {
+      position: absolute;
+      top: -14px;
+      left: 25px;
+      width: 44px;
+      height: 30px;
+      overflow: visible;
+      pointer-events: none;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+      transform: rotate(-12deg);
+      transform-origin: 15px 54px;
+      transition: transform 0.15s ease;
+    }
+    .dauber:hover .dauber-crown {
+      transform: rotate(-12deg) scale(1.06);
+    }
+    .dauber.crowned .dauber-name {
+      transform: translateY(-16px);
     }
     .dauber-count {
       font-size: 0.7rem;
@@ -232,13 +276,14 @@
 <body>
   <h1>BINGO 2026!</h1>
   <p class="intro">The goal of 2026 Bingo is to encourage us to live more broadly and share the year's experiences. Some squares are very specific and others are intentionally vague to let people make them their own.</p>
+  <img class="winner" src="images/bingo-winner-marie.webp" width="864" height="1152" alt="Bingo winner! We have a winner! Marie wearing a Bingo Queen tiara and Bingo Champion sash, holding a winning bingo card">
   <div class="daubers">
     <p class="daubers-label" id="daubersLabel">Tap your photo to see what you've completed and what's left</p>
     <div class="dauber-list">
       <button class="dauber" data-id="maya"><img src="images/participants.png" alt="Maya"><span class="dauber-count"></span><span class="dauber-name">Maya</span></button>
       <button class="dauber" data-id="anita"><img src="images/participants-1.png" alt="Anita"><span class="dauber-count"></span><span class="dauber-name">Anita</span></button>
       <button class="dauber" data-id="shawn"><img src="images/participants-2.png" alt="Shawn"><span class="dauber-count"></span><span class="dauber-name">Shawn</span></button>
-      <button class="dauber" data-id="marie"><img src="images/participants-3.png" alt="Marie"><span class="dauber-count"></span><span class="dauber-name">Marie</span></button>
+      <button class="dauber crowned" data-id="marie"><span class="dauber-photo"><img src="images/participants-3.png" alt="Marie"><svg class="dauber-crown" viewBox="0 0 44 30" aria-hidden="true"><path d="M6 27 L3 9 L13.5 16 L22 4 L30.5 16 L41 9 L38 27 Q22 31 6 27 Z" fill="#ffc928" stroke="#b97a00" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.4 22.5 Q22 26.5 38.6 22.5" fill="none" stroke="#b97a00" stroke-width="1.2"/><g fill="#ffe48a" stroke="#b97a00" stroke-width="1.2"><circle cx="3" cy="8" r="2.4"/><circle cx="22" cy="3.5" r="2.8"/><circle cx="41" cy="8" r="2.4"/></g><circle cx="22" cy="18.5" r="2.6" fill="#e0315b"/><circle cx="12.5" cy="19" r="1.9" fill="#2f8fe0"/><circle cx="31.5" cy="19" r="1.9" fill="#2f8fe0"/></svg></span><span class="dauber-count"></span><span class="dauber-name">Marie</span></button>
       <button class="dauber" data-id="max"><img src="images/participants-4.png" alt="Max"><span class="dauber-count"></span><span class="dauber-name">Max</span></button>
       <button class="dauber" data-id="mila"><img src="images/participants-5.png" alt="Mila"><span class="dauber-count"></span><span class="dauber-name">Mila</span></button>
     </div>
@@ -576,12 +621,13 @@
     </div>
   </div>
   <hr class="footer-divider">
-  <a class="back" href="../">&larr; Back to all projects</a>
+  <a class="next-year" href="https://anitastafford.github.io/my-projects/bingo-2027/">Bingo 2027 &rarr;</a>
+  <a class="wrapped" href="images/bingo-2026-wrapped.jpg"><img src="images/bingo-2026-wrapped.jpg" width="1620" height="3218" loading="lazy" alt="Bingo 2026 wrapped: 226 of 294 squares completed. Marie 49, Maya 46, Mila 44, Anita 41, Shawn 34, Max 12."></a>
   <script>
   (function () {
     var DAUBER_ORDER = ['maya', 'anita', 'shawn', 'marie', 'max', 'mila'];
     // Daub state, baked in and committed to the repo so everyone sees the same board.
-    var state = {"0":["mila","marie"],"1":["marie","maya","anita","mila","shawn"],"2":["mila","marie","maya","anita","shawn"],"3":["marie","maya","anita","max","mila","shawn"],"4":["marie","maya","anita","shawn","mila","max"],"5":["shawn","marie","maya"],"6":["marie","maya","mila","anita"],"7":["mila","marie","shawn","maya"],"8":["marie","maya","mila"],"9":["marie","maya","mila","anita","shawn"],"10":["marie","maya","anita","mila"],"11":["maya","anita","mila","max","marie","shawn"],"12":["marie","anita","shawn","maya","mila"],"13":["maya","anita","shawn","mila","marie"],"14":["mila","marie","maya","anita","shawn","max"],"15":["marie","maya","anita","shawn","max","mila"],"16":["maya","anita","mila","marie"],"17":["marie","maya","anita","shawn"],"18":["marie","maya","mila","anita","shawn"],"19":["marie","maya","mila","anita"],"20":["anita","shawn","marie","mila","maya"],"21":["mila","maya","max"],"22":["marie","anita","mila"],"23":["marie","maya","anita","shawn","mila"],"24":["anita","marie","max","mila","maya"],"25":["marie","shawn","anita","mila","maya"],"26":["marie","anita","shawn","mila","maya"],"27":["marie","maya","anita","shawn","max"],"28":["marie","anita","mila","shawn","maya"],"29":["marie","maya","mila","anita","shawn"],"30":["anita","shawn","marie","maya","mila"],"31":["anita","shawn","marie","mila","maya"],"32":["marie","maya","anita","shawn","mila"],"33":["marie","anita","shawn","mila"],"34":["marie","maya","anita","shawn","mila"],"35":["marie","maya","anita","shawn","mila"],"36":["anita","shawn","mila","marie","maya"],"37":["marie","maya","anita","mila"],"38":["marie","anita","maya"],"39":["marie","maya","anita","shawn"],"40":["marie","maya","anita","mila","max"],"41":["marie","maya","mila","anita","shawn"],"42":["marie","maya","anita","mila","shawn"],"43":["mila","marie","maya"],"44":["marie","maya","anita","shawn","mila","max"],"45":["marie","anita","shawn","mila"],"46":["marie","maya","mila"],"47":["max","marie","mila"],"48":["marie","maya","anita","shawn","max","mila"]};
+    var state = {"0":["mila","marie","maya"],"1":["marie","maya","anita","mila","shawn"],"2":["mila","marie","maya","anita","shawn"],"3":["marie","maya","anita","max","mila","shawn"],"4":["marie","maya","anita","shawn","mila","max"],"5":["shawn","marie","maya"],"6":["marie","maya","mila","anita"],"7":["mila","marie","shawn","maya"],"8":["marie","maya","mila"],"9":["marie","maya","mila","anita","shawn"],"10":["marie","maya","anita","mila"],"11":["maya","anita","mila","max","marie","shawn"],"12":["marie","anita","shawn","maya","mila"],"13":["maya","anita","shawn","mila","marie"],"14":["mila","marie","maya","anita","shawn","max"],"15":["marie","maya","anita","shawn","max","mila"],"16":["maya","anita","mila","marie"],"17":["marie","maya","anita","shawn"],"18":["marie","maya","mila","anita","shawn"],"19":["marie","maya","mila","anita"],"20":["anita","shawn","marie","mila","maya"],"21":["mila","maya","max","marie"],"22":["marie","anita","mila","maya"],"23":["marie","maya","anita","shawn","mila"],"24":["anita","marie","max","mila","maya"],"25":["marie","shawn","anita","mila","maya"],"26":["marie","anita","shawn","mila","maya"],"27":["marie","maya","anita","shawn","max"],"28":["marie","anita","mila","shawn","maya"],"29":["marie","maya","mila","anita","shawn"],"30":["anita","shawn","marie","maya","mila"],"31":["anita","shawn","marie","mila","maya"],"32":["marie","maya","anita","shawn","mila"],"33":["marie","anita","shawn","mila"],"34":["marie","maya","anita","shawn","mila"],"35":["marie","maya","anita","shawn","mila"],"36":["anita","shawn","mila","marie","maya"],"37":["marie","maya","anita","mila"],"38":["marie","anita","maya"],"39":["marie","maya","anita","shawn"],"40":["marie","maya","anita","mila","max"],"41":["marie","maya","mila","anita","shawn"],"42":["marie","maya","anita","mila","shawn"],"43":["mila","marie","maya"],"44":["marie","maya","anita","shawn","mila","max"],"45":["marie","anita","shawn","mila"],"46":["marie","maya","mila"],"47":["max","marie","mila"],"48":["marie","maya","anita","shawn","max","mila"]};
 
     var filterPerson = null;
 
