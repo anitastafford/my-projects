@@ -1,11 +1,368 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bingo 2027</title>
-<!-- The sign-up postcard moved to signup/. This sends old links there. -->
-<meta http-equiv="refresh" content="0; url=signup/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <title>Bingo 2027</title>
+  <!-- Fonts are stored in fonts/ so the page never depends on Google Fonts. -->
+  <style>
+@font-face{font-family:'Gaegu';font-weight:400;font-display:swap;src:url('fonts/gaegu-400.woff2') format('woff2')}
+@font-face{font-family:'Gaegu';font-weight:700;font-display:swap;src:url('fonts/gaegu-700.woff2') format('woff2')}
+@font-face{font-family:'La Belle Aurore';font-weight:400;font-display:swap;src:url('fonts/la-belle-aurore-400.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-weight:400 700;font-display:swap;src:url('fonts/nunito-400-700.woff2') format('woff2')}
+  </style>
+<style>
+body{margin:0;background:#F7F8FA}
+a{color:#3F3E3A}a:hover{color:#1F1E1B}
+.paper,.lib{background-color:#F7F8FA;background-image:radial-gradient(rgba(55,65,85,.07) 1px,transparent 1.3px),radial-gradient(rgba(55,65,85,.05) 1px,transparent 1.3px);background-size:7px 7px,13px 13px;background-position:0 0,3px 5px}
+.uline path{fill:none;stroke:#55534D;stroke-width:1.6;stroke-linecap:round}
+.cell{z-index:0;transition:z-index 0s .35s}
+.cell:hover,.cell:focus-visible{z-index:2;transition:z-index 0s}
+.flip{transition:transform .6s cubic-bezier(.45,0,.25,1)}
+.flip>.face{transition:box-shadow .45s ease}
+.can-flip .cell:hover .flip,.can-flip .cell:focus-visible .flip,.can-flip .cell:has(:focus-visible) .flip{transform:rotateY(180deg)}
+.can-flip .cell:hover .flip>.face,.can-flip .cell:focus-visible .flip>.face{box-shadow:none}
+.show-backs .flip{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.flip{transition:none!important}}
+.who:hover .av{transform:rotate(-4deg)}
+.linkbtn{padding:0;border:0;background:none;color:#24408E;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+a.linkbtn:hover,.linkbtn:hover{color:#2B2A27}
+.lib{width:min(1000px,calc(100% - 48px));max-height:calc(100dvh - 48px);padding:0;border:0;border-radius:8px;color:#2B2A27;font-family:'Nunito',system-ui,sans-serif;overflow:auto;overscroll-behavior:contain}
+.lib::backdrop{background:rgba(24,32,50,.72)}
+html:has(.lib[open]){overflow:hidden}
+.libin{position:relative;padding:36px 40px 40px;display:flex;flex-direction:column;gap:20px;font-size:16px;line-height:1.5}
+.libin h2{margin:0;padding-right:48px;outline:0;font-family:'Gaegu','Segoe Print',cursive;font-weight:700;font-size:46px;line-height:1;letter-spacing:-.015em}
+.libin p{margin:0;padding-right:250px;text-wrap:pretty}
+.libart{position:absolute;top:38px;opacity:.7;right:92px;width:170px;height:136px;object-fit:contain;object-position:100% 50%;pointer-events:none}
+#movies .libart{right:108px}
+#books .libart{width:148px;height:114px;top:42px}
+.libx{position:sticky;top:12px;z-index:1;align-self:flex-end;flex:none;width:44px;height:44px;margin:-12px -16px -52px 0;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:#F7F8FA;color:#2F3E5C;cursor:pointer}
+.libgrid{display:grid;grid-template-columns:1fr 1fr;gap:30px 48px}
+.libgrid h3{margin:0 0 8px;font-family:'La Belle Aurore',cursive;font-weight:400;font-size:30px;line-height:1.2}
+.libgrid ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.libgrid a{display:flex;flex-direction:column;gap:3px;color:#2B2A27;text-decoration:none;font-size:14px;line-height:1.3}
+.libgrid a img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;margin-bottom:5px;border-radius:4px;box-shadow:0 2px 7px rgba(43,42,39,.28);transition:transform .15s ease}
+.libgrid a:hover img{transform:translateY(-3px)}
+.libgrid a:hover b{text-decoration:underline;text-underline-offset:2px}
+.libgrid a span{color:#5A5852;font-size:13px}
+.cardbtn{display:block;align-self:center;box-sizing:border-box;margin-top:4px;padding:6px 9px;border:0;border-radius:99px;background:#FCFBF7;color:#2B2A27;white-space:nowrap;font:700 12px/1.25 'Nunito',system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.cardbtn:hover{background:#fff;color:#2B2A27;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.cardbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.soon{display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.3;color:#5A5852}
+.soon span{font-size:13px}
+.soonbox{display:grid;place-items:center;aspect-ratio:2/3;margin-bottom:5px;border:2px dashed #A9A69D;border-radius:4px;background:rgba(252,251,247,.7);font:700 52px/1 'Gaegu','Segoe Print',cursive;color:#8D8A81}
+.linkbtn:focus-visible,.libx:focus-visible,.libgrid a:focus-visible{outline:2px solid #B83227;outline-offset:3px}
+@media (pointer:coarse){.libgrid{grid-template-columns:1fr}.libin{font-size:28px}.libin h2{font-size:72px}.libgrid h3{font-size:52px}.libgrid a{font-size:26px}.libgrid a span{font-size:23px}.soon{font-size:26px}.soon span{font-size:23px}.libx{width:84px;height:84px;margin-bottom:-96px}.libx svg{width:42px;height:42px}.libin p{padding-right:300px}.libart{top:46px;right:130px;width:230px;height:200px}#movies .libart{right:150px}#books .libart{width:205px;height:157px;top:50px}}
+@media (prefers-reduced-motion:reduce){.libgrid a img{transition:none}}
+.cell{cursor:default}.cell:focus{outline:none}
+.cell:focus-visible .flip>.face{outline:2px solid #B83227;outline-offset:2px}
+</style>
 </head>
-<body><p><a href="signup/">Go to the Bingo 2027 sign-up postcard</a></p></body>
+<body>
+<div class="paper" style="position: relative; overflow: hidden; color: #2B2A27; font-family: 'Nunito', system-ui, sans-serif; padding: 52px 20px 72px; box-sizing: border-box">
+
+<div aria-hidden="true" style="position: absolute; inset: 0">
+
+
+
+
+
+<img src="images/drawing-1.png" alt="" style="position: absolute; left: 13px; top: 2479px; width: 106px; pointer-events: none; opacity: 0.6; height: 101px">
+
+
+<img src="images/drawing-2.png" alt="" style="position: absolute; left: 1126px; top: 389px; width: 120px; pointer-events: none; opacity: 0.6; height: 136px"><img src="images/drawing-3.png" alt="" style="position: absolute; left: 1171px; top: 2303px; width: 146px; height: 203px; pointer-events: none; opacity: 0.55"></div>
+
+<div style="position: relative; max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; width: 1128px; height: 2696px">
+<header style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; position: relative">
+<h1 style="margin: 0; font-family: 'Gaegu', 'Segoe Print', cursive; font-weight: 700; font-size: clamp(72px, 9.6vw, 124px); line-height: 1; letter-spacing: -0.06em; color: #2B2A27">BINGO 2027</h1>
+<p style="margin: 10px 0 0; max-width: 100%; font-size: 18px; line-height: 1.55; text-wrap: pretty; width: 760px">The goal of 2027 Bingo is to encourage us to live more broadly and share the year's experiences. Some squares are very specific and others are intentionally vague to let people make them their own.</p>
+<svg class="uline" viewBox="0 0 300 14" aria-hidden="true" style="width: 300px; height: 14px; margin-top: 14px"><path d="M4 9 C60 3 140 12 200 6 C240 3 270 8 296 5"></path><path d="M30 12 C90 8 170 13 260 9"></path></svg>
+<img src="images/drawing-4.png" alt="" style="position: absolute; left: 0px; top: -26px; width: 154px; pointer-events: none; opacity: 0.7; height: 139px"><img src="images/drawing-5.png" alt="" style="position: absolute; left: 871px; top: 63px; width: 216px; pointer-events: none; opacity: 0.7; height: 146px"></header>
+
+<section style="display: flex; flex-direction: column; align-items: center; gap: 12px; position: relative">
+<p style="margin: 0; text-align: center; font-size: 15px; line-height: 1.55; color: #2B2A27">Hover over a card for more information. Click your photo to see what you've done and what's left.</p>
+<div id="people" style="margin-top: 4px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 8px">
+</div>
+<img src="images/drawing-6.png" alt="" style="position: absolute; left: -139px; top: -41px; width: 200px; pointer-events: none; transform: rotate(-5deg); opacity: 0.7; height: 139px"></section><main style="width: 1160px; align-self: center; flex-shrink: 0; position: relative; box-sizing: border-box; background: #2F3E5C; padding: 18px; border-radius: 16px; box-shadow: 0 18px 40px -18px rgba(60, 25, 15, 0.55); display: flex; flex-direction: column; gap: 12px">
+
+<div class="can-flip" id="grid" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; background: transparent; border: none; border-radius: 0">
+
+</div>
+<p style="margin: 0; display: flex; justify-content: flex-end; gap: 12px; font-family: 'La Belle Aurore', cursive; font-size: 19px; line-height: 1.25; color: #D3DAE6"><span>shaded squares make the X</span></p>
+</main>
+
+
+
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 28px; padding: 28px clamp(20px, 4vw, 36px)">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'La Belle Aurore', cursive; font-weight: 400; font-size: 32px; line-height: 1.2">How to play</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">When you complete a square, share a photo or video related to it in the Signal group chat. Bingo Management (aka Anita) updates this board to keep track of everyone's progress.</p>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.55">See recommended <button class="linkbtn" type="button" data-lib="books" aria-haspopup="dialog">books</button> and <button class="linkbtn" type="button" data-lib="movies" aria-haspopup="dialog">movies</button>, and the Bingo 2027 <a class="linkbtn" href="https://open.spotify.com/playlist/0IyA12csViMEIpq1MqNuFU?si=010cf6add4ad4674" target="_blank" rel="noopener">Spotify playlist</a>.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'La Belle Aurore', cursive; font-weight: 400; font-size: 32px; line-height: 1.2">Achievements</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.55"><b>One row: </b>kudos and awesomeness. <br><b>Both diagonals: </b>you're serious (there <em>may</em> be prizes). <br><b>Blackout:</b> a prize and the title of Bingo 2027 champion for whoever finishes first.<br>You have to call it in the Signal channel with much fanfare!</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'La Belle Aurore', cursive; font-weight: 400; font-size: 32px; line-height: 1.2">Rules</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.55; display: flex; flex-direction: column; gap: 4px">
+<li>One square per day.</li>
+<li>No double daubing: one experience completes one square.</li>
+<li>Be true to the intent of the square, and get creative with photos.</li>
+<li>Please try to post your updates close to when you completed the activity.</li>
+</ul>
+</div>
+</section>
+
+<img src="images/drawing-7.png" alt="" style="position: absolute; top: 2642px; width: 137px; height: 101px; pointer-events: none; opacity: 0.8; transform: rotate(6deg); left: 466px"></div>
+</div>
+
+<dialog class="lib" id="books" aria-labelledby="bookstitle">
+<div class="libin">
+<button class="libx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5.4 19 18.8M18.8 5 5.2 19"/></svg></button>
+<img class="libart" src="images/drawing-book.png" alt="">
+<h2 id="bookstitle" tabindex="-1" autofocus>Bingo library books</h2>
+<p>Read 3, each suggested by a different Bingo participant. After reading each book, share your progress in Signal. Reading your own recommendation doesn’t count.</p>
+<svg class="uline" viewBox="0 0 300 14" aria-hidden="true" style="width: 300px; height: 14px; flex: none; opacity: .5"><path d="M4 9 C60 3 140 12 200 6 C240 3 270 8 296 5"></path><path d="M30 12 C90 8 170 13 260 9"></path></svg>
+<div class="libgrid"></div>
+</div>
+</dialog>
+<dialog class="lib" id="movies" aria-labelledby="moviestitle">
+<div class="libin">
+<button class="libx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5.4 19 18.8M18.8 5 5.2 19"/></svg></button>
+<img class="libart" src="images/drawing-popcorn.png" alt="">
+<h2 id="moviestitle" tabindex="-1" autofocus>Bingo library movies</h2>
+<p>Watch 3, each suggested by a different Bingo participant. You don’t have to watch all 3 in one sitting, but after each, share your progress in Signal. If a movie is on more than one person’s list, it still only counts as 1 of 3. And watching your own recommendation doesn’t count&nbsp;;-)</p>
+<svg class="uline" viewBox="0 0 300 14" aria-hidden="true" style="width: 300px; height: 14px; flex: none; opacity: .5"><path d="M4 9 C60 3 140 12 200 6 C240 3 270 8 296 5"></path><path d="M30 12 C90 8 170 13 260 9"></path></svg>
+<div class="libgrid"></div>
+</div>
+</dialog>
+
+<script>
+// dx / dy nudge a photo right / down inside its ring, in % (keep within -9 to 9 so no gap shows). zoom sets photo size: 1.18 if not given, never below 1.
+var PEOPLE = [
+  { id: 'maya', name: 'Maya', ring: '#D016A4', src: 'images/face-maya.jpg', dx: 4, dy: 4 },
+  { id: 'anita', name: 'Anita', ring: '#5B44D4', src: 'images/face-anita.jpg', zoom: 1.28 },
+  { id: 'shawn', name: 'Shawn', ring: '#2D72DE', src: 'images/face-shawn.jpg', zoom: 1.03 },
+  { id: 'marie', name: 'Marie', ring: '#0E979D', src: 'images/face-marie.jpg', zoom: 1.1, dy: -4 },
+  { id: 'max', name: 'Max', ring: '#5E9A1C', src: 'images/face-max.jpg', dy: -4 },
+  { id: 'mila', name: 'Mila', ring: '#FF79B5', src: 'images/face-mila.jpg', zoom: 1.28 },
+  { id: 'kaleb', name: 'Kaleb', ring: '#FF8A14', src: 'images/face-kaleb.jpg' },
+  { id: 'mystery', name: 'TBC', ring: '#8F8D87', src: 'images/face-mystery.svg', zoom: 1 } // placeholder player
+];
+// Bingo library: [title, author or year, thumbnail in images/library, Goodreads or IMDb page], grouped by who suggested it.
+// Anyone with fewer than 3 picks gets "coming soon" placeholders for the rest.
+var BOOKS = {
+  maya: [['The Bell Jar', 'Sylvia Plath', 'book-bell-jar', '56616095-the-bell-jar'], ['The Time Keeper', 'Mitch Albom', 'book-time-keeper', '13624688-the-time-keeper'], ['To Kill a Mockingbird', 'Harper Lee', 'book-mockingbird', '56916837-to-kill-a-mockingbird']],
+  anita: [['Maybe You Should Talk to Someone', 'Lori Gottlieb', 'book-talk-to-someone', '37570546-maybe-you-should-talk-to-someone'], ['Notes on a Nervous Planet', 'Matt Haig', 'book-nervous-planet', '40404801-notes-on-a-nervous-planet'], ['The Thursday Murder Club', 'Richard Osman (or any other in the series)', 'book-thursday-murder-club', '46000520-the-thursday-murder-club']],
+  marie: [['The Snow Child', 'Eowyn Ivey', 'book-snow-child', '33597976-the-snow-child'], ['The One-in-a-Million Boy', 'Monica Wood', 'book-one-in-a-million-boy', '25862989-the-one-in-a-million-boy'], ['My Grandmother Sends Her Regards and Apologises', 'Fredrik Backman', 'book-my-grandmother', '24407979-my-grandmother-sends-her-regards-and-apologises']],
+  max: [['The Fellowship of the Ring', 'J.R.R. Tolkien', 'book-fellowship', '61215351-the-fellowship-of-the-ring'], ['The Two Towers', 'J.R.R. Tolkien', 'book-two-towers', '61215372-the-two-towers'], ['The Return of the King', 'J.R.R. Tolkien', 'book-return-of-the-king', '61215384-the-return-of-the-king']],
+  mila: [['The Light in Hidden Places', 'Sharon Cameron', 'book-light-in-hidden-places', '44575063-the-light-in-hidden-places'], ['Judge Stone', 'Viola Davis and James Patterson', 'book-judge-stone', '242445212-judge-stone'], ['Three Sisters', 'Heather Morris', 'book-three-sisters', '56269187-three-sisters']],
+  kaleb: [['The Bible', 'Our Lord and Savior', 'book-bible', '1923820.The_Holy_Bible'], ['The Fire Thief', 'Terry Deary', 'book-fire-thief', '1253424.The_Fire_Thief'], ['The Richest Man in Babylon', 'George S. Clason', 'book-richest-man', '43097201-the-richest-man-in-babylon']],
+  shawn: [['Unbroken', 'Laura Hillenbrand', 'book-unbroken', '8664353-unbroken'], ['Stiff', 'Mary Roach', 'book-stiff', '56769575-stiff'], ['The Long Way to a Small, Angry Planet', 'Becky Chambers', 'book-long-way', '22733729-the-long-way-to-a-small-angry-planet']],
+  mystery: []
+};
+var MOVIES = {
+  maya: [['The Proposal', '2009', 'movie-proposal', 'tt1041829'], ['Pride and Prejudice', '1995, 6-part BBC series', 'movie-pride-and-prejudice', 'tt0112130'], ['The Sound of Music', '1965', 'movie-sound-of-music', 'tt0059742']],
+  anita: [['Amélie', '2001', 'movie-amelie', 'tt0211915'], ['Game Night', '2018', 'movie-game-night', 'tt2704998'], ['KPop Demon Hunters', '2025', 'movie-kpop-demon-hunters', 'tt14205554']],
+  marie: [['Jerry & Marge Go Large', '2022', 'movie-jerry-and-marge', 'tt8323668'], ['Roofman', '2025', 'movie-roofman', 'tt4627382'], ['The Roses', '2025', 'movie-the-roses', 'tt31973693']],
+  max: [['Interstellar', '2014', 'movie-interstellar', 'tt0816692'], ['John Wick', '2014', 'movie-john-wick', 'tt2911666'], ['The Fast and the Furious: Tokyo Drift', '2006', 'movie-tokyo-drift', 'tt0463985']],
+  mila: [['How to Lose a Guy in 10 Days', '2003', 'movie-10-days', 'tt0251127'], ['The Equalizer', '2014', 'movie-equalizer', 'tt0455944'], ['The Sound of Music', '1965', 'movie-sound-of-music', 'tt0059742']],
+  kaleb: [['Remember the Titans', '2000', 'movie-titans', 'tt0210945'], ['Coach Carter', '2005', 'movie-coach-carter', 'tt0393162'], ['Interstellar', '2014', 'movie-interstellar', 'tt0816692']],
+  shawn: [['Hot Fuzz', '2007', 'movie-hot-fuzz', 'tt0425112'], ['Dungeons & Dragons: Honor Among Thieves', '2023', 'movie-dungeons-and-dragons', 'tt2906216'], ['Godzilla Minus One', '2023', 'movie-godzilla-minus-one', 'tt23289160']],
+  mystery: []
+};
+var SQUARES = ['Space','Twins','Upcycle or build something','Listen to the full Bingo playlist','Consume purple','Share a great foreign word','Organize it!','Try a new culture-specific food','Draw or paint something','Experience neon','Savour a sunset or sunrise','Eco warrior','Eat a ghost','Seed to blossom','Surprise someone with a gift','Travel somewhere new','Water activity','Learn a new skill','Try a new beverage','Celebrate Turkish culture','Watch 3 Bingo library movies','Lekker','Awe-inspiring view from above','Boat, bike or bus','Handcraft something','Send a postcard','Sport','Take a hike somewhere new','Support a new small business','Celebrate a national food day','Visit a museum or gallery','Winter wonder-selfie','Pyjama day','Celebrate St. Paddy’s Day','That’s a big bird','Share a joke','Fix a broken thing','Go on a roadtrip','Selfie with a flag','Robot encounter','Prepare a celebratory food','Eat a lot of pudding','Send a Christmas card','Re-watch a TV show','Celebrate bubbles','Today I learned','Read 3 Bingo library books','Nature’s spectacular palette','Take a selfie with a dinosaur'];
+var WOBBLES = ['255px 15px 225px 15px / 15px 225px 15px 255px', '15px 255px 15px 225px / 225px 15px 255px 15px', '225px 15px 255px 15px / 15px 255px 15px 225px', '15px 225px 15px 255px / 255px 15px 225px 15px'];
+var BACKS = ["Outer, inner, personal, other...","Two of a kind.","Give an old thing a second life, or make something new.","Every song, start to finish.","Eat or drink something purple.","No swear words :)","A drawer, a closet, your whole life. Your call.","Go on, take a bite of somewhere else.","Any medium, any skill level.","Subtle is not an option.","Step outside and watch it happen. Through a window doesn’t count.","Do the planet a favour.","Boo appétit!","Plant and grow a flower from seed.","Big or small. It just has to be a surprise.","A new city, town or country you’ve never been to.","Get in or on the water.","Add another tool to your belt.","Quench your thirst in a refreshing new way.","Merhaba, Türkiye!","Each one suggested by a different participant.","You know the feeling!","Climb, hike or ride up somewhere high. No planes!","Ride or sail somewhere. You have to be on it and moving.","Made with your own two hands.","Write and post a real paper postcard to someone.","Participant or in-person spectator. Play, try or cheer on a sport.","New trail, fresh air, happy feet.","New = new to you.","Pick an (at least somewhat official) national or international food day.","Soak up some art, history or oddities.","Say brrr!","Spend a whole day in your PJs. No leaving the house.","Celebrate Irish culture on March 17th.","The bigger the bird, the better.","Must share it with the group as a video of you telling it.","Save something from the trash can.","A journey by car of at least 2 hours, with at least 1 stop to enjoy the sights along the way.","Capture a patriotic or cultural moment. Can be with any country’s flag.","Beep boop.","Cook or bake something for a life or family celebration. Can be with another Bingo player.","Permission to indulge.","Write and post a real paper Christmas card to someone.","Revisit a favourite or something from your childhood.","Get creative.","Share something you learned by accident.","Each one suggested by a different participant.","Colour us impressed.","Have a roaring good time."];
+var PHOTOS = {
+  1: { src: 'images/twins.jpg', key: 'twins', x: 50, y: 55, zoom: 1.25 },
+  2: { src: 'images/build.png', key: 'build', x: 28, y: 56, zoom: 1.2 },
+  29: { src: 'images/food.jpg', key: 'food', x: 50, y: 51, zoom: 1 },
+  8: { src: 'images/draw.webp', key: 'draw', x: 45, y: 50, zoom: 1 },
+  12: { src: 'images/ghost.jpg', key: 'ghost', x: 42, y: 37, zoom: 1.2 },
+  16: { src: 'images/water.jpg', key: 'water', x: 55, y: 7, zoom: 1.25 },
+  17: { src: 'images/skill.jpg', key: 'skill', x: 50, y: 45, zoom: 1 },
+  20: { src: 'images/tv.webp', key: 'tv', x: 50, y: 69, zoom: 1.2 },
+  22: { src: 'images/view.jpg', key: 'view', x: 55, y: 97, zoom: 1 },
+  23: { src: 'images/ferry.jpg', key: 'ferry', x: 0, y: 73, zoom: 1.25 },
+  24: { src: 'images/gift.webp', key: 'gift', x: 34, y: 62, zoom: 1.3 },
+  25: { src: 'images/postcard.webp', key: 'postcard', x: 45, y: 41, zoom: 1.1 },
+  27: { src: 'images/hike.png', key: 'hike', x: 45, y: 45, zoom: 1 },
+  7: { src: 'images/pie.webp', key: 'pie', x: 100, y: 76, zoom: 1.05 },
+  30: { src: 'images/museum.webp', key: 'museum', x: 50, y: 83, zoom: 1.45 },
+  31: { src: 'images/snow.webp', key: 'snow', x: 50, y: 65, zoom: 1 },
+  32: { src: 'images/pyjama.webp', key: 'pyjama', x: 43, y: 35, zoom: 1 },
+  33: { src: 'images/paddy.jpg', key: 'paddy', x: 69, y: 45, zoom: 1.3 },
+  35: { src: 'images/joke.jpg', key: 'joke', x: 40, y: 47, zoom: 1.6 },
+  36: { src: 'images/fix.webp', key: 'fix', x: 2, y: 89, zoom: 1.2 },
+  37: { src: 'images/roadtrip.webp', key: 'roadtrip', x: 50, y: 95, zoom: 1.35 },
+  43: { src: 'images/show.webp', key: 'show', x: 50, y: 43, zoom: 1 },
+  45: { src: 'images/til.jpg', key: 'til', x: 60, y: 50, zoom: 1 },
+  46: { src: 'images/books.jpg', key: 'books', x: 77, y: 65, zoom: 1.5 },
+  48: { src: 'images/dino.jpg', key: 'dino', x: 100, y: 61, zoom: 1 },
+  15: { src: 'images/travel.webp', key: 'travel', x: 0, y: 70, zoom: 1.05 },
+  26: { src: 'images/sport.png', key: 'sport', x: 36, y: 43, zoom: 1.1 },
+  3: { src: 'images/songs.webp', key: 'songs', x: 45, y: 40, zoom: 1 },
+  44: { src: 'images/bubbles.jpg', key: 'bubbles', x: 50, y: 40, zoom: 1 },
+  19: { src: 'images/turkish.jpg', key: 'turkish', x: 55, y: 54, zoom: 1.2 },
+  4: { src: 'images/purple.jpg', key: 'purple', x: 45, y: 100, zoom: 1.05 },
+  14: { src: 'images/present.jpg', key: 'present', x: 50, y: 40, zoom: 1 },
+  9: { src: 'images/neon.jpg', key: 'neon', x: 50, y: 50, zoom: 1.45 },
+  10: { src: 'images/sunset.jpg', key: 'sunset', x: 50, y: 60, zoom: 1.35 },
+  11: { src: 'images/eco.jpg', key: 'eco', x: 46, y: 57, zoom: 1.6 },
+  21: { src: 'images/lekker.jpg', key: 'lekker', x: 52, y: 52, zoom: 1.8 },
+  28: { src: 'images/smallbiz.webp', key: 'smallbiz', x: 40, y: 40, zoom: 1 },
+  18: { src: 'images/beverage.webp', key: 'beverage', x: 50, y: 55, zoom: 1 },
+  0: { src: 'images/space.jpg', key: 'space', x: 50, y: 72, zoom: 1.45 },
+  38: { src: 'images/flag.jpg', key: 'flag', x: 45, y: 0, zoom: 1.15 },
+  42: { src: 'images/xmas.jpg', key: 'xmas', x: 55, y: 45, zoom: 1 },
+  39: { src: 'images/robot.jpg', key: 'robot', x: 0, y: 60, zoom: 1.05 },
+  47: { src: 'images/palette.jpg', key: 'palette', x: 55, y: 40, zoom: 1 },
+  41: { src: 'images/pudding.jpg', key: 'pudding', x: 50, y: 88, zoom: 1 },
+  5: { src: 'images/word.jpg', key: 'word', x: 35, y: 30, zoom: 1.15 },
+  6: { src: 'images/organize.jpg', key: 'organize', x: 0, y: 100, zoom: 1.25 },
+  13: { src: 'images/seeds.jpg', key: 'seeds', x: 100, y: 100, zoom: 1.05 },
+  34: { src: 'images/bigbird.jpg', key: 'bigbird', x: 50, y: 0, zoom: 1 },
+  40: { src: 'images/cake.jpg', key: 'cake', x: 50, y: 57, zoom: 1 }
+};
+
+    // Board state: square index (0-48) -> ids of everyone who has daubed it.
+    // Anita updates this as squares are completed.
+    var state = {};
+
+    var DAUBER_ORDER = ['maya', 'anita', 'shawn', 'marie', 'max', 'mila', 'kaleb', 'mystery'];
+    var selected = null;
+    var PANEL = '#2F3E5C';
+    var DIAG_BG = 'color-mix(in srgb, ' + PANEL + ' 15%, #FFFFFF)';
+    var BACK_BGS = ['#5B44D4', '#0E979D', '#E0457B', '#2D72DE', '#B8318D', '#5E9A1C'];
+
+    function isDiag(i) { var r = Math.floor(i / 7), c = i % 7; return r === c || r + c === 6; }
+    function el(tag, attrs, kids) {
+      var n = document.createElement(tag);
+      Object.keys(attrs || {}).forEach(function (k) {
+        if (k === 'style') n.style.cssText = attrs[k];
+        else if (k === 'text') n.textContent = attrs[k];
+        else n.setAttribute(k, attrs[k]);
+      });
+      (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+      return n;
+    }
+    function personById(id) { return PEOPLE.filter(function (p) { return p.id === id; })[0]; }
+
+    function renderPeople() {
+      var wrap = document.getElementById('people');
+      wrap.innerHTML = '';
+      PEOPLE.forEach(function (p) {
+        var n = 0;
+        Object.keys(state).forEach(function (k) { if (state[k].indexOf(p.id) !== -1) n++; });
+        var on = selected === p.id;
+        var btn = el('button', { 'class': 'who', 'aria-pressed': on ? 'true' : 'false', title: on ? 'Show everyone' : 'Show ' + p.name + '’s board',
+          style: 'position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 92px; box-sizing: border-box; padding: 4px 8px; border: none; background: transparent; cursor: pointer; font-family: inherit; color: #2B2A27' }, [
+          el('span', { text: p.name, style: "font-family: 'La Belle Aurore', cursive; font-weight: 400; font-size: 26px; line-height: 34px; white-space: nowrap; color: " + (on ? p.ring : 'inherit') }),
+          el('span', { style: 'position: relative; display: block; margin: -2px 0 7px' }, [
+          el('span', { 'class': 'av', style: 'display: block; width: 76px; height: 76px; box-sizing: border-box; border-radius: 50%; border: 5px solid ' + p.ring + '; overflow: hidden; transition: transform .15s ease, box-shadow .15s ease' + (on ? '; transform: scale(1.14); box-shadow: 0 4px 12px rgba(43, 42, 39, 0.28)' : '') }, [
+            el('img', { src: p.src, alt: '', style: 'display: block; width: 100%; height: 100%; object-fit: cover; transform: translate(' + (p.dx || 0) + '%, ' + (p.dy || 0) + '%) scale(' + (p.zoom || 1.18) + ')' })
+          ])
+          ]),
+          el('span', { text: n + ' / 49', style: 'font-size: 12px; color: #5A5852' })
+        ]);
+        btn.addEventListener('click', function () { selected = on ? null : p.id; render(); });
+        wrap.appendChild(btn);
+      });
+    }
+
+    // Buttons on the back of three cards: square index -> label, plus a pop-up to open or a link.
+    // title (optional) replaces the heading on the back only.
+    var CARD_ACTIONS = {
+      3: { label: 'Open playlist', href: 'https://open.spotify.com/playlist/0IyA12csViMEIpq1MqNuFU?si=010cf6add4ad4674' },
+      20: { title: 'Watch 3 Bingo movies', label: 'Show movie options', lib: 'movies' },
+      46: { title: 'Read 3 Bingo books', label: 'Show book options', lib: 'books' }
+    };
+    function cardAction(a) {
+      return a.href ? el('a', { 'class': 'cardbtn', href: a.href, target: '_blank', rel: 'noopener', text: a.label })
+                    : el('button', { 'class': 'cardbtn', type: 'button', 'data-lib': a.lib, 'aria-haspopup': 'dialog', text: a.label });
+    }
+
+    function renderGrid() {
+      var grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      SQUARES.forEach(function (t, i) {
+        var ids = state[i] || [];
+        var done = !!selected && ids.indexOf(selected) !== -1;
+        var shown = selected ? ids.filter(function (x) { return x === selected; }) : ids;
+        var ph = PHOTOS[i];
+        var radius = '8px';
+        var tilt = (((i * 3 + Math.floor(i / 7)) % 2) ? 1 : -1) * 1.2;
+        var size = 16;
+        var pos = ph ? ph.x + '% ' + ph.y + '%' : '50% 50%';
+
+        var badges = el('span', { style: 'position: absolute; top: 8px; right: 4cqw; bottom: 8px; left: 4cqw; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto auto; align-content: space-between; pointer-events: none' });
+        DAUBER_ORDER.forEach(function (id, k) {
+          if (shown.indexOf(id) === -1) return;
+          var p = personById(id);
+          badges.appendChild(el('span', { title: p.name,
+            style: 'grid-column: ' + ((k % 4) + 1) + '; grid-row: ' + (Math.floor(k / 4) + 1) + '; width: 22cqw; height: 22cqw; box-sizing: border-box; border-radius: 50%; border: 2cqw solid ' + p.ring + '; overflow: hidden; justify-self: center; align-self: center; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3)' }, [
+            el('img', { src: p.src, alt: p.name, style: 'display: block; width: 100%; height: 100%; object-fit: cover; transform: translate(' + (p.dx || 0) + '%, ' + (p.dy || 0) + '%) scale(' + (p.zoom || 1.18) + ')' })
+          ]));
+        });
+
+        var photoBox = el('span', { style: 'position: relative; flex: 1 1 auto; min-height: 0; border-radius: 3px; overflow: hidden; border: ' + (ph ? 'none' : '1.2px dashed #B3AEA3') + '; container-type: inline-size' }, [
+          ph ? el('img', { src: ph.src, alt: '', style: 'position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: ' + pos + '; transform: scale(' + (ph.zoom || 1) + '); transform-origin: ' + pos }) : null,
+          badges
+        ]);
+
+        var front = el('span', { 'class': 'face', style: 'position: absolute; inset: 0; display: flex; flex-direction: column; gap: 5px; padding: clamp(4px, 0.5vw, 7px); border: none; border-radius: ' + radius + '; background: ' + (isDiag(i) ? DIAG_BG : '#FCFBF7') + '; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden' }, [
+          photoBox,
+          el('span', { text: t, style: 'flex: none; min-height: 2.4em; display: flex; align-items: center; justify-content: center; font-size: ' + size + 'px; line-height: 1.2; text-wrap: balance; white-space: pre-line; opacity: ' + (done ? '0.5' : '1') + '; height: 48px; transform: rotate(' + tilt + 'deg)' })
+        ]);
+
+        var back = el('span', { 'class': 'face back', style: 'position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: clamp(8px, 1vw, 14px); border: none; border-radius: ' + radius + '; background: ' + BACK_BGS[i % 6] + '; color: #FFFFFF; overflow: hidden; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden' }, [
+          el('span', { text: (CARD_ACTIONS[i] && CARD_ACTIONS[i].title) || t, style: "font-family: 'La Belle Aurore', cursive; font-size: clamp(18px, 2vw, 25px); line-height: 1.05; text-wrap: balance; white-space: pre-line; margin: 0 -4px 8px; transform: rotate(-5deg)" }),
+          el('span', { text: BACKS[i] || '', style: 'font-size: clamp(10px, 0.95vw, 13px); line-height: 1.4; color: rgba(255, 255, 255, 0.9); text-wrap: pretty; white-space: pre-line' }),
+          CARD_ACTIONS[i] ? cardAction(CARD_ACTIONS[i]) : null
+        ]);
+
+        // Cards with their own button can't be buttons themselves.
+        var cell = el(CARD_ACTIONS[i] ? 'div' : 'button', { 'class': 'cell', role: CARD_ACTIONS[i] ? 'group' : 'button', 'aria-label': t + '. ' + (BACKS[i] || ''),
+          style: 'position: relative; aspect-ratio: 3 / 4; padding: 0; border: none; background: transparent; font-family: inherit; color: #2B2A27; text-align: center; perspective: 900px' }, [
+          el('span', { 'class': 'flip', style: 'position: absolute; inset: 0; display: block; transform-style: preserve-3d' }, [front, back])
+        ]);
+        if (CARD_ACTIONS[i]) cell.addEventListener('click', function () {}); // lets a tap flip the card on iPhones
+        grid.appendChild(cell);
+      });
+    }
+
+    function render() { renderPeople(); renderGrid(); }
+    render();
+
+    // Book and movie pop-ups: close with the X, Esc, or a click outside.
+    function setUpLibrary(id, picks, base) {
+      var dlg = document.getElementById(id), grid = dlg.querySelector('.libgrid');
+      PEOPLE.forEach(function (p) {
+        if (!picks[p.id]) return;
+        grid.appendChild(el('section', {}, [
+          el('h3', { text: p.name, style: 'color: ' + p.ring }),
+          el('ul', {}, [0, 1, 2].map(function (k) {
+            var b = picks[p.id][k];
+            if (!b) return el('li', { 'class': 'soon' }, [el('div', { 'class': 'soonbox', 'aria-hidden': 'true', text: '?' }), el('b', { text: (id === 'books' ? 'Book ' : 'Movie ') + (k + 1) }), el('span', { text: 'Coming soon' })]);
+            return el('li', {}, [el('a', { href: base + b[3], target: '_blank', rel: 'noopener' }, [
+              el('img', { src: 'images/library/' + b[2] + '.jpg', alt: '', loading: 'lazy' }),
+              el('b', { text: b[0] }), el('span', { text: b[1] })
+            ])]);
+          }))
+        ]));
+      });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('[data-lib="' + id + '"]')) return;
+        dlg.showModal(); dlg.scrollTop = 0;
+      });
+      dlg.querySelector('.libx').addEventListener('click', function () { dlg.close(); });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    }
+    setUpLibrary('books', BOOKS, 'https://www.goodreads.com/book/show/');
+    setUpLibrary('movies', MOVIES, 'https://www.imdb.com/title/');
+</script>
+</body>
 </html>
